@@ -3423,15 +3423,17 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   $("#r-ansioso").addEventListener("click", () => compartirRegresiva(true));
 
   function tic() {
-    const dias = faltan().d;
+    // Días de calendario en Paraguay (no horas): el domingo 29 dice "Mañana salimos", no "Hoy".
+    const hoyPY = new Date().toLocaleDateString("en-CA", { timeZone: "America/Asuncion" });
+    const dias = Math.round((Date.parse("2026-11-30T12:00:00Z") - Date.parse(hoyPY + "T12:00:00Z")) / 864e5);
     const c = $("#cuenta");
     c.textContent = "";
     const n = hoyCard();
     if (n) c.append("Día ", el("b", { text: String(n) }), " de 17");
     else if (Date.now() > new Date(2026, 11, 17)) c.textContent = "¡Gracias por la gira!";
     else if (dias > 1) c.append("Faltan ", el("b", { text: String(dias) }), " días");
-    else if (dias === 1) c.append("Falta ", el("b", { text: "1" }), " día");
-    else if (salida - Date.now() > 0) c.append(el("b", { text: "¡Hoy" }), " salimos!");
+    else if (dias === 1) c.append(el("b", { text: "¡Mañana" }), " salimos!");
+    else if (dias === 0 && salida - Date.now() > 0) c.append(el("b", { text: "¡Hoy" }), " salimos!");
     else c.textContent = "¡Estamos de gira!";
     $("#cuenta-mini").replaceChildren(...[...c.childNodes].map(n => n.cloneNode(true)));
     const fmt = tz => new Intl.DateTimeFormat("es-PY", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz }).format(new Date());
