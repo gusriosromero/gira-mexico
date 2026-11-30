@@ -3102,11 +3102,10 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   // ---------- Cuenta regresiva y relojes ----------
   const salida = new Date("2026-11-30T06:31:00-03:00"), regreso = new Date("2026-12-16T00:02:00-03:00");
   const festival = new Date("2026-12-04T19:30:00-07:00"); // primera función, hora de Nayarit
-  const vuelta = () => esFamilia() && Date.now() >= salida;
-  // Qué cuenta el cuadro grande: antes de viajar, la salida; ya de viaje, el grupo cuenta hasta el festival
-  // y la familia hasta la vuelta a casa.
-  const meta = () => vuelta()
-    ? { fin: regreso, sub: "Llegan a Asunción el miércoles 16 de diciembre a las 00:02", para: "para que vuelvan a casa", voz: " para que vuelvan a casa. ¡Ya falta poco!", hoy: "VUELVEN!", casi: "¡Ya casi vuelven!" }
+  // Qué cuenta el cuadro grande: antes de viajar, la salida; ya de viaje, todos cuentan hasta el debut
+  // (Gustavo, 30/11: a las familias no mostrarles cuánto falta para la vuelta).
+  const meta = () => Date.now() >= salida && esFamilia()
+    ? { fin: festival, sub: "Debutan el viernes 4 de diciembre en Ruiz, Nayarit", para: "para el debut en México", voz: " para el debut en México. ¡Vamos Acuarela Mimbi!", hoy: "DEBUTAN!", casi: "¡Ya casi salen al escenario!" }
     : Date.now() >= salida
     ? { fin: festival, sub: "Debutamos el viernes 4 de diciembre en Ruiz, Nayarit", para: "para el festival en San Blas", voz: " para el festival en San Blas. ¡Vamos Acuarela Mimbi!", hoy: "DEBUTAMOS!", casi: "¡Ya casi salimos al escenario!" }
     : { fin: salida, sub: "Despegamos el lunes 30 de noviembre a las 06:31", para: "para la Gira México 2026", voz: " para la Gira México 2026. ¡Vamos Acuarela Mimbi!", hoy: "SALIMOS!", casi: "¡Ya casi despegamos!" };
