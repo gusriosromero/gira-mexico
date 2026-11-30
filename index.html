@@ -159,6 +159,12 @@ body.con-puerta{overflow:hidden}
 .btn-album b{display:block;font-size:16px}.btn-album small{display:block;font-size:13px;opacity:.8;margin-top:2px}
 .solo-fam-blq{width:100%}
 :root:not([data-modo-app="familia"]) .solo-fam-blq{display:none}
+:root[data-modo-app="familia"] .solo-grupo-blq{display:none!important}
+.habitaciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.habitacion{border:1px solid var(--linea);border-radius:var(--radio);background:var(--superficie);padding:10px 12px}
+.habitacion h3{margin:0 0 4px;font-size:14px}
+.habitacion h3 small{display:block;font-weight:600;color:var(--suave);font-size:12px}
+.habitacion ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.5}
 /* Muro de saludos */
 .muro-form{display:grid;gap:10px}
 .muro-form label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--suave)}
@@ -841,6 +847,17 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       <p class="nota">Las fechas con línea punteada todavía las confirma el Director José con la organización.</p>
     </div>
     <ol class="ruta" id="ruta"></ol>
+
+    <div class="bloque solo-grupo-blq">
+      <span class="etiqueta">Solo para el grupo</span>
+      <h2>Habitaciones en Guadalajara</h2>
+      <div class="habitaciones">
+        <div class="habitacion"><h3>Habitación 1 <small>4 personas</small></h3><ul><li>Santi</li><li>Carlitos</li><li>Edu</li><li>Joel</li></ul></div>
+        <div class="habitacion"><h3>Habitación 2 <small>4 personas</small></h3><ul><li>Carmen</li><li>Gus</li><li>Kari</li><li>Caro</li></ul></div>
+        <div class="habitacion"><h3>Habitación 3 <small>4 personas</small></h3><ul><li>Sami</li><li>Flavia</li><li>Kate</li><li>Nahomi</li></ul></div>
+        <div class="habitacion"><h3>Habitación 4 <small>3 personas</small></h3><ul><li>Director José</li><li>Profe Vivi</li><li>Tima</li></ul></div>
+      </div>
+    </div>
 
     <div class="bloque">
       <span class="etiqueta">Copa Airlines</span>
