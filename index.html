@@ -1914,7 +1914,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   }
   const GASTOS = [
     ["Se paga en Paraguay", false, [["Aporte AIFL", 62200], ["Regalo de ñandutí", 40000], ["Camisa Ao Po'i", 150000], ["Remeras", 73500], ["Buzo", 210000], ["DJ en la presentación familiar", 20000], ["Accesorios", 110000, 1], ["Uñas", 100000, 1]]],
-    ["Se paga en México", true, [["Aporte al festival de San Blas", 350000], ["Bus alquilado para todo el recorrido", 0, 0, 3133]]],
+    ["Se paga en México", true, [["Aporte al festival de San Blas", 350000], ["Bus alquilado para todo el recorrido", 0, 0, 3133], ["Hotel en Guadalajara (habitación de 4)", 0, 0, 300]]],
   ];
   const gs = x => "G. " + fmtN(x, 0);
   let pagados = leer("gastos-pagados", {});
@@ -1957,7 +1957,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
             el("span", { class: "g-monto" }, pesos ? el("span", {}, "$" + fmtN(pesos, 0) + " MXN") : gs(v), mx ? el("small", { text: pesos ? "≈ " + gs(v) : mxTxt(v) }) : null));
         })));
     }
-    c.append(el("p", { class: "nota", text: (ella ? "" : "Accesorios y uñas son solo para bailarinas, por eso no te aparecen. ") + "Marcá lo que ya pagaste: queda guardado solo en este celular. El bus está en pesos, que es lo que se paga. Las conversiones usan la cotización del conversor y son aproximadas." }));
+    c.append(el("p", { class: "nota", text: (ella ? "" : "Accesorios y uñas son solo para bailarinas, por eso no te aparecen. ") + "Marcá lo que ya pagaste: queda guardado solo en este celular. El bus y el hotel están en pesos, que es lo que se paga. Las conversiones usan la cotización del conversor y son aproximadas." }));
   }
   window.addEventListener("hashchange", () => { if (location.hash === "#plata") gastos(); });
   // Desde que arranca el viaje, el conversor va primero y los gastos quedan plegados abajo.
