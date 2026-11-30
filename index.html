@@ -280,7 +280,9 @@ p{margin:0}
 .tramo .pto b{display:block;font-family:var(--titulo);font-weight:400;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 .tramo .pto span{font-size:12px;color:var(--suave)}
 .tramo .pto.fin{text-align:right}
-.tramo .avion{color:var(--celeste);font-size:18px}
+.tramo .avion{color:var(--celeste);font-size:18px;text-align:center;line-height:1.1}
+.tramo .avion small{display:block;font-size:11px;font-weight:700;color:var(--suave);white-space:nowrap;margin-top:2px}
+.tramo .pto i{display:block;font-style:normal;font-size:11px;color:var(--suave);opacity:.85;margin-top:1px}
 .escala{font-size:13px;color:var(--suave);padding-left:14px}
 .presentarse{background:var(--alerta-fondo);border-radius:var(--radio);padding:12px 14px;font-size:14px}
 /* Lugares */
@@ -836,24 +838,24 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     <div class="bloque">
       <span class="etiqueta">Copa Airlines</span>
       <h2>Vuelos</h2>
-      <p class="nota">Horarios locales de cada aeropuerto, según la cotización. Confirmar con los pasajes emitidos.</p>
+      <p class="nota">Las horas grandes son la hora local de cada aeropuerto. Abajo va la hora de Paraguay y, en el medio, cuánto dura el vuelo. Panamá está 2 horas menos que Paraguay y Guadalajara 3 horas menos.</p>
     </div>
     <div class="bloque">
       <h3>Ida · lunes 30 de noviembre</h3>
       <p class="presentarse"><b>Estar en el aeropuerto Silvio Pettirossi a las 03:30</b>, 3 horas antes, para el check-in y la foto oficial de salida.</p>
       <div class="vuelos">
-        <div class="tramo"><div class="cab"><span>CM 290</span><span>30 nov</span></div><div class="pto"><b>06:31</b><span>Asunción</span></div><div class="avion" aria-hidden="true">✈</div><div class="pto fin"><b>10:45</b><span>Panamá</span></div></div>
+        <div class="tramo"><div class="cab"><span>CM 290</span><span>30 nov</span></div><div class="pto"><b>06:31</b><span>Asunción</span></div><div class="avion"><span aria-hidden="true">✈</span><small>6 h 14 min</small></div><div class="pto fin"><b>10:45</b><span>Panamá</span><i>12:45 en Paraguay</i></div></div>
         <p class="escala">Escala en Panamá de casi 9 horas</p>
-        <div class="tramo"><div class="cab"><span>CM 721</span><span>30 nov</span></div><div class="pto"><b>19:25</b><span>Panamá</span></div><div class="avion" aria-hidden="true">✈</div><div class="pto fin"><b>22:49</b><span>Guadalajara</span></div></div>
+        <div class="tramo"><div class="cab"><span>CM 721</span><span>30 nov</span></div><div class="pto"><b>19:25</b><span>Panamá</span><i>21:25 en Paraguay</i></div><div class="avion"><span aria-hidden="true">✈</span><small>4 h 24 min</small></div><div class="pto fin"><b>22:49</b><span>Guadalajara</span><i>01:49 del 1/12 en Paraguay</i></div></div>
       </div>
     </div>
     <div class="bloque">
       <h3>Vuelta · noche del 14 al 15 de diciembre</h3>
       <p class="presentarse"><b>Estar en el aeropuerto de Guadalajara a las 21:00 del 14</b>, 3 horas antes del vuelo.</p>
       <div class="vuelos">
-        <div class="tramo"><div class="cab"><span>CM 723</span><span>15 dic</span></div><div class="pto"><b>00:12</b><span>Guadalajara</span></div><div class="avion" aria-hidden="true">✈</div><div class="pto fin"><b>05:24</b><span>Panamá</span></div></div>
+        <div class="tramo"><div class="cab"><span>CM 723</span><span>15 dic</span></div><div class="pto"><b>00:12</b><span>Guadalajara</span><i>03:12 en Paraguay</i></div><div class="avion"><span aria-hidden="true">✈</span><small>4 h 12 min</small></div><div class="pto fin"><b>05:24</b><span>Panamá</span><i>07:24 en Paraguay</i></div></div>
         <p class="escala">Escala en Panamá de unas 10 horas y media</p>
-        <div class="tramo"><div class="cab"><span>CM 207</span><span>15 dic</span></div><div class="pto"><b>15:55</b><span>Panamá</span></div><div class="avion" aria-hidden="true">✈</div><div class="pto fin"><b>00:02</b><span>Asunción · 16 dic</span></div></div>
+        <div class="tramo"><div class="cab"><span>CM 207</span><span>15 dic</span></div><div class="pto"><b>15:55</b><span>Panamá</span><i>17:55 en Paraguay</i></div><div class="avion"><span aria-hidden="true">✈</span><small>6 h 7 min</small></div><div class="pto fin"><b>00:02</b><span>Asunción · 16 dic</span></div></div>
       </div>
     </div>
 
