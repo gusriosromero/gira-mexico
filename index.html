@@ -1914,7 +1914,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   }
   const GASTOS = [
     ["Se paga en Paraguay", false, [["Aporte AIFL", 62200], ["Regalo de ñandutí", 40000], ["Camisa Ao Po'i", 150000], ["Remeras", 73500], ["Buzo", 210000], ["DJ en la presentación familiar", 20000], ["Accesorios", 110000, 1], ["Uñas", 100000, 1]]],
-    ["Se paga en México", true, [["Aporte al festival de San Blas", 350000], ["Bus alquilado para todo el recorrido", 994000]]],
+    ["Se paga en México", true, [["Aporte al festival de San Blas", 350000], ["Bus alquilado para todo el recorrido", 0, 0, 3133]]],
   ];
   const gs = x => "G. " + fmtN(x, 0);
   let pagados = leer("gastos-pagados", {});
@@ -1923,7 +1923,10 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     const perf = leer("info-perfil", "bailarina"), ella = perf === "bailarina";
     const mxTxt = x => `≈ $${fmtN(Math.round(deUsd("mxn", aUsd("pyg", x))), 0)} MXN`;
     let total = 0, pagado = 0, faltaPy = 0, faltaMx = 0;
-    for (const [, mx, items] of GASTOS) for (const [n, v, sol] of items) {
+    // Lo que se paga en pesos se pasa a guaraníes con la cotización del conversor.
+    const gsDe = (v, pesos) => pesos ? Math.round(deUsd("pyg", aUsd("mxn", pesos)) / 100) * 100 : v;
+    for (const [, mx, items] of GASTOS) for (const [n, v0, sol, pesos] of items) {
+      const v = gsDe(v0, pesos);
       if (sol && !ella) continue;
       total += v; if (pagados[n]) pagado += v; else if (mx) faltaMx += v; else faltaPy += v;
     }
@@ -1943,16 +1946,18 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     for (const [tit, mx, items] of GASTOS) {
       const vis = items.filter(it => ella || !it[2]);
       c.append(el("div", { class: "g-grupo" }, el("h3", { text: tit }),
-        vis.map(([n, v, sol]) => {
+        // 4.º dato opcional: el monto exacto en pesos, cuando se paga en pesos (el bus: $3.133 MXN).
+        vis.map(([n, v0, sol, pesos]) => {
+          const v = gsDe(v0, pesos);
           const cb = el("input", { type: "checkbox", "aria-label": "Ya pagué " + n });
           cb.checked = !!pagados[n];
           cb.addEventListener("change", () => { if (cb.checked) pagados[n] = 1; else delete pagados[n]; escribir("gastos-pagados", pagados); gastos(); });
           return el("label", { class: "g-item" + (pagados[n] ? " hecho" : "") }, cb,
             el("span", { class: "g-nom" }, n, sol ? el("small", { text: "Solo bailarinas" }) : null),
-            el("span", { class: "g-monto" }, gs(v), mx ? el("small", { text: mxTxt(v) }) : null));
+            el("span", { class: "g-monto" }, pesos ? el("span", {}, "$" + fmtN(pesos, 0) + " MXN") : gs(v), mx ? el("small", { text: pesos ? "≈ " + gs(v) : mxTxt(v) }) : null));
         })));
     }
-    c.append(el("p", { class: "nota", text: (ella ? "" : "Accesorios y uñas son solo para bailarinas, por eso no te aparecen. ") + "Marcá lo que ya pagaste: queda guardado solo en este celular. Lo de México está en guaraníes; los pesos son aproximados." }));
+    c.append(el("p", { class: "nota", text: (ella ? "" : "Accesorios y uñas son solo para bailarinas, por eso no te aparecen. ") + "Marcá lo que ya pagaste: queda guardado solo en este celular. El bus está en pesos, que es lo que se paga. Las conversiones usan la cotización del conversor y son aproximadas." }));
   }
   window.addEventListener("hashchange", () => { if (location.hash === "#plata") gastos(); });
   // Desde que arranca el viaje, el conversor va primero y los gastos quedan plegados abajo.
