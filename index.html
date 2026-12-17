@@ -900,7 +900,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     </div>
     <a class="serie-banner" id="serie-banner" href="#serie" data-vista="serie" data-ev="serie: abrió desde el banner del inicio">
       <img src="serie/hero.jpg?v=1" alt="" loading="lazy">
-      <span class="sb-txt"><small>Acuarela Mimbi</small><b>La serie</b><span>Gira México 2026, capítulo a capítulo</span><i class="sb-btn">▶ Ver la serie</i></span>
+      <span class="sb-txt"><small>La serie de la gira</small><b>Jaha México</b><span>con Acuarela Mimbi · Gira México 2026</span><i class="sb-btn">▶ Ver la serie</i></span>
     </a>
     <div class="en-escenario" data-escenario hidden></div>
     <div class="regresiva" id="regresiva" hidden>
@@ -937,7 +937,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       </div>
     </div>
     <div class="menu grilla" id="menu">
-      <a class="mosaico c-amarillo" href="#serie" data-vista="serie"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><b>La serie</b><small>Los capítulos de la gira</small></a>
+      <a class="mosaico c-amarillo" href="#serie" data-vista="serie"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><b>Jaha México</b><small>La serie de la gira</small></a>
       <a class="mosaico c-durazno" href="#recorrido" data-vista="recorrido"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="txt"><b>Recorrido</b><small>Vuelos, fechas y el festival</small></span></a>
       <a class="mosaico c-celeste solo-grupo fin-oculto" href="#mi-lista" data-vista="mi-lista"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="txt"><b>Qué llevar</b><small>Tu lista de equipaje</small></span></a>
       <a class="mosaico c-lila" href="#repertorio" data-vista="repertorio"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="txt"><b>Repertorio</b><small>Cuadros y música del espectáculo</small></span></a>
@@ -3302,6 +3302,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   // Para estrenar un capítulo: poner su id de YouTube en yt (lo que va después de "v=" o de "youtu.be/")
   // y, si se quiere programar, la fecha en estreno ("2026-12-20"). Antes de esa fecha se ve como "Próximamente".
   // Regla: no mostrar cuántos capítulos son ni adelantar el final; solo se ve el próximo.
+  // El capítulo final es secreto: NO va en esta lista hasta que se estrene (la lista visible termina en Rosamorada).
   const SERIE = {
     caps: [
       { n: 0, t: "Tráiler", sub: "Capítulo 0", sin: "Quiénes somos y qué fuimos a hacer a México: la presentación de la gira.", dura: "2 min", yt: "bCprMziCYQg", estreno: "", img: "serie/cap0.jpg" },
@@ -3313,8 +3314,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       { n: 6, t: "Santiago Ixcuintla", sin: "", dura: "", yt: "", estreno: "", img: "" },
       { n: 7, t: "Villa Hidalgo", sin: "", dura: "", yt: "", estreno: "", img: "" },
       { n: 8, t: "Villa Juárez", sin: "", dura: "", yt: "", estreno: "", img: "" },
-      { n: 9, t: "Rosa Morada", sin: "", dura: "", yt: "", estreno: "", img: "" },
-      { n: 10, t: "", sin: "", dura: "", yt: "", estreno: "", img: "", final: true },
+      { n: 9, t: "Rosamorada", sin: "", dura: "", yt: "", estreno: "", img: "" },
     ],
     shows: [
       { t: "Carleño", fecha: "5 de diciembre", dura: "26 min", yt: "", estreno: "", img: "serie/show-carleno.jpg" },
@@ -3381,8 +3381,8 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       const tr = SERIE.caps[0];
       h.replaceChildren(el("img", { src: fondo + "?v=1", alt: "" }),
         el("div", { class: "sh-txt" },
-          el("span", { class: "acento-txt", text: "Acuarela Mimbi" }),
-          el("h2", { text: "La serie" }),
+          el("h2", { text: "Jaha México" }),
+          el("span", { class: "acento-txt", text: "con Acuarela Mimbi" }),
           el("span", { class: "sh-meta", text: "Gira México 2026" + (l.length ? " · " + (sg.n === 0 ? "Tráiler" : "Capítulo " + sg.n + ": " + sg.t) : "") }),
           el("p", { text: l.length ? (sg.sin || "") : "Muy pronto, acá vas a poder ver la gira capítulo a capítulo." + (px && px.estreno ? " Primer estreno: " + fechaTxt(px.estreno) + "." : "") }),
           el("div", { class: "sh-botones" },
