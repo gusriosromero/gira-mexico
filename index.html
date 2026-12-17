@@ -143,6 +143,40 @@ button{font:inherit;color:inherit}
 .sp-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .sp-botones .btn:not(.sec){background:var(--amarillo);color:#17171c;border:0}
 .sp-botones .btn.sec{background:#fff;color:#17171c;text-decoration:none}
+
+/* Modo cine: la sección entera oscura, portada de borde a borde, capítulos en lista */
+:root.en-serie,:root.en-serie body{background:#14122a;color:#f4f2ff}
+:root.en-serie #vista-serie{padding-top:0;margin-top:-24px}
+:root.en-serie .barra-seccion{background:rgba(20,18,42,.92);backdrop-filter:blur(8px);border-bottom-color:rgba(255,255,255,.08);color:#fff}
+:root.en-serie .barra-seccion button,:root.en-serie .barra-seccion .tema{color:#fff;background:rgba(255,255,255,.1)}
+:root.en-serie .sirvio{border-color:rgba(255,255,255,.2)}
+:root.en-serie .sirvio button{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+:root.en-serie #vista-serie .nota{color:rgba(244,242,255,.7)}
+#vista-serie .serie-hero{border-radius:0;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));width:auto;aspect-ratio:3/4;max-height:72vh;background:#14122a}
+#vista-serie .serie-hero::after{background:linear-gradient(0deg,#14122a 0,rgba(20,18,42,.7) 38%,rgba(20,18,42,0) 70%),linear-gradient(180deg,rgba(20,18,42,.55),transparent 22%)}
+#vista-serie .sh-txt{left:20px;right:20px;bottom:10px;text-align:center;justify-items:center}
+#vista-serie .sh-txt h2{font-size:52px}
+#vista-serie .sh-txt p{max-width:480px}
+#vista-serie .sh-botones{justify-content:center;width:100%}
+#vista-serie .sh-botones button{flex:1 1 0;max-width:220px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.serie-fila h3{color:#fff;font-size:20px;letter-spacing:.02em}
+.serie-lista{display:grid;gap:14px}
+.serie-ep{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.serie-ep .sc-img{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#24213f}
+.serie-ep img{width:100%;height:100%;object-fit:cover;display:block}
+.serie-ep .sc-play{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.45);border:2px solid #fff;display:grid;place-items:center;color:#fff;font-size:14px}
+.serie-ep .sc-barra{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#e50914;background:var(--amarillo)}
+.serie-ep .ep-txt{display:grid;gap:2px;min-width:0}
+.serie-ep .ep-num{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffc93c}
+.serie-ep b{font-size:15.5px;line-height:1.25;color:#fff}
+.serie-ep .ep-meta{font-size:12px;color:rgba(244,242,255,.65)}
+.serie-ep .ep-sin{grid-column:1/-1;font-size:13px;line-height:1.45;color:rgba(244,242,255,.78);margin:0}
+.serie-ep.prox{cursor:default}
+.serie-ep.prox .sc-img::after{content:"";position:absolute;inset:0;background:rgba(20,18,42,.6);backdrop-filter:blur(3px)}
+.serie-ep.prox .sc-cand{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font-size:20px}
+:root.en-serie .serie-card{color:#fff}
+:root.en-serie .serie-card small{color:rgba(244,242,255,.7)}
+:root.en-serie .serie-card .sc-img{background:#24213f}
 :root:not(.fin-gira) .serie-banner{display:none}
 .modo-chip{display:inline-flex;align-items:center;gap:4px;background:var(--p-durazno);color:#17171c;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-top:4px}
 .regresiva{color:#fff;background:
@@ -928,7 +962,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   <!-- RECORRIDO -->
   <section class="vista" id="vista-serie" hidden>
     <div class="serie-hero" id="serie-hero"></div>
-    <div class="serie-fila"><h3>Capítulos</h3><div class="serie-carril" id="serie-caps"></div></div>
+    <div class="serie-fila"><h3>Capítulos</h3><div class="serie-lista" id="serie-caps"></div></div>
     <div class="serie-fila"><h3>Shows completos</h3><p class="nota">Cada función entera, sin cortes.</p><div class="serie-carril" id="serie-shows"></div></div>
     <p class="nota serie-tele">📺 ¿Querés verla en la tele? Tocá <b>Ver en YouTube</b> y, en la app de YouTube, el botón de transmitir.</p>
   </section>
@@ -1842,6 +1876,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     // En modo familia, las secciones solo del grupo llevan al Inicio aunque se entre con el enlace directo.
     if (appModo !== "grupo" && document.querySelector(`.mosaico.solo-grupo[data-vista="${v}"]`)) v = "inicio";
     for (const x of vistas) $("#vista-" + x).hidden = x !== v;
+    document.documentElement.classList.toggle("en-serie", v === "serie");
     const enInicio = v === "inicio";
     document.querySelector(".portada").hidden = !enInicio;
     $("#barra-seccion").hidden = enInicio;
@@ -3326,12 +3361,23 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       return el("button", { type: "button", class: "serie-card" + (ok ? "" : " prox"), disabled: ok ? null : "", "data-sin-ev": "", onclick: ok ? () => abrir(c, esShow) : null },
         img, el("b", { text: titulo }), el("small", { text: ok ? (esShow ? "Show completo" : c.sin) : (c.final ? "Se viene…" : "Se viene…") }));
     }
+    function episodio(c) {
+      const ok = listo(c);
+      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=1", alt: "", loading: "lazy" }) : null);
+      if (ok) { img.append(el("span", { class: "sc-play", "aria-hidden": "true", text: "▶" })); if (vistos[c.n]) img.append(el("i", { class: "sc-barra" })); }
+      else img.append(el("span", { class: "sc-cand", text: "🔒" }));
+      const num = ok || !c.final ? "Capítulo " + c.n : "Próximo capítulo";
+      const meta = ok ? [c.dura, vistos[c.n] ? "✓ Visto" : ""].filter(Boolean).join(" · ") : "Próximamente" + (c.estreno ? " · " + fechaTxt(c.estreno) : "");
+      return el("button", { type: "button", class: "serie-ep" + (ok ? "" : " prox"), disabled: ok ? null : "", "data-sin-ev": "", onclick: ok ? () => abrir(c) : null },
+        img, el("span", { class: "ep-txt" }, el("span", { class: "ep-num", text: num }), el("b", { text: c.final && !ok ? "Se viene…" : (c.n ? c.t : "Tráiler") }), el("span", { class: "ep-meta", text: meta })),
+        ok && c.sin ? el("p", { class: "ep-sin", text: c.sin }) : null);
+    }
     function pintar() {
       const l = caps(), sg = sugerido(), px = proximo();
       const h = $("#serie-hero");
-      const fondo = (sg && sg.img) || "serie/hero.jpg";
+      const fondo = (sg && sg.n > 0 && sg.img) || "serie/hero.jpg";
       const algunVisto = l.some(c => vistos[c.n]);
-      const play = sg ? (algunVisto && vistos[sg.n] ? "▶ Volver a ver " : algunVisto ? "▶ Seguir con el " : "▶ Ver el ") + (sg.n === 0 ? "tráiler" : "capítulo " + sg.n) : null;
+      const play = sg ? (algunVisto && vistos[sg.n] ? "▶ Volver a ver" : algunVisto ? "▶ Seguir viendo" : "▶ Ver ahora") : null;
       const tr = SERIE.caps[0];
       h.replaceChildren(el("img", { src: fondo + "?v=1", alt: "" }),
         el("div", { class: "sh-txt" },
@@ -3342,7 +3388,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
           el("div", { class: "sh-botones" },
             play ? el("button", { type: "button", class: "sh-play", onclick: () => abrir(sg) }, play) : null,
             listo(tr) && sg !== tr ? el("button", { type: "button", class: "sh-sec", onclick: () => abrir(tr) }, "Tráiler") : null)));
-      $("#serie-caps").replaceChildren(...l.map(c => tarjeta(c)), ...(px ? [tarjeta(px)] : []));
+      $("#serie-caps").replaceChildren(...l.map(c => episodio(c)), ...(px ? [episodio(px)] : []));
       const sh = SERIE.shows.filter(listo), spx = SERIE.shows.find(x => !listo(x));
       $("#serie-shows").replaceChildren(...sh.map(c => tarjeta(c, true)), ...(spx ? [tarjeta(spx, true)] : []));
     }
