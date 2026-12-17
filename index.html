@@ -89,6 +89,61 @@ button{font:inherit;color:inherit}
 :root.fin-gira .mosaico.fin-oculto,:root.fin-gira #regresiva,:root.fin-gira #chipa-caja,:root.fin-gira [data-clima],:root.fin-gira [data-escenario],:root.fin-gira #hoy,:root.fin-gira .hora-otra{display:none!important}
 :root.fin-gira .mosaico.solo-familia.fin-todos{display:grid!important;order:-2}
 :root.fin-gira #mosaico-muro{order:-1}
+/* La serie (tipo Netflix, videos en YouTube) */
+.mosaico.c-amarillo{--c:#ffe08a}
+.serie-banner{position:relative;display:block;border-radius:var(--radio);overflow:hidden;margin-bottom:14px;aspect-ratio:16/9;color:#fff;text-decoration:none;background:#2a2a35}
+.serie-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.serie-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,40,.85),rgba(20,18,40,.25) 70%,transparent)}
+.sb-txt{position:absolute;z-index:1;left:16px;bottom:14px;display:grid;gap:2px;max-width:70%}
+.sb-txt small{font-family:var(--acento);font-size:22px;color:#ffc93c;line-height:1}
+.sb-txt b{font-family:var(--titulo);font-weight:400;font-size:38px;line-height:1;text-transform:uppercase}
+.sb-txt span{font-size:13px;opacity:.9}
+.sb-btn{justify-self:start;margin-top:8px;font-style:normal;font-weight:700;font-size:14px;background:#fff;color:#17171c;border-radius:999px;padding:7px 14px}
+.serie-hero{position:relative;border-radius:var(--radio);overflow:hidden;aspect-ratio:4/5;max-height:520px;width:100%;color:#fff;background:#2a2a35;margin-bottom:6px}
+.serie-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.serie-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,18,40,.95) 0,rgba(20,18,40,.55) 45%,transparent 75%)}
+.sh-txt{position:absolute;z-index:1;left:16px;right:16px;bottom:16px;display:grid;gap:6px}
+.sh-txt .acento-txt{color:#ffc93c;font-size:26px;line-height:1}
+.sh-txt h2{font-family:var(--titulo);font-weight:400;font-size:40px;line-height:1;margin:0;text-transform:uppercase}
+.sh-txt .sh-meta{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.sh-txt p{margin:0;font-size:14px;line-height:1.45;opacity:.95}
+.sh-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sh-botones button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.sh-play{background:#fff;color:#17171c}.sh-sec{background:rgba(255,255,255,.22);color:#fff}
+.serie-fila{display:grid;gap:8px;margin-top:16px}
+.serie-fila h3{margin:0;font-family:var(--titulo);font-weight:400;font-size:22px;text-transform:uppercase}
+.serie-fila .nota{margin:-6px 0 0}
+.serie-carril{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.serie-carril::-webkit-scrollbar{display:none}
+.serie-card{flex:0 0 72%;max-width:300px;scroll-snap-align:start;display:grid;gap:4px;text-align:left;font:inherit;color:var(--texto);background:none;border:0;padding:0;cursor:pointer}
+.serie-card .sc-img{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--superficie)}
+.serie-card img{width:100%;height:100%;object-fit:cover;display:block}
+.serie-card .sc-num{position:absolute;left:8px;bottom:4px;font-family:var(--titulo);font-size:34px;line-height:1;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.serie-card .sc-dura{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:2px 6px}
+.serie-card .sc-visto{position:absolute;right:8px;top:8px;font-size:11px;font-weight:700;background:var(--amarillo);color:#17171c;border-radius:6px;padding:2px 6px}
+.serie-card .sc-barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--amarillo)}
+.serie-card b{font-size:15px}
+.serie-card small{font-size:12.5px;color:var(--suave);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.serie-card.prox .sc-img::after{content:"";position:absolute;inset:0;background:rgba(20,18,40,.55);backdrop-filter:blur(2px)}
+.serie-card.prox .sc-cand{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font-weight:700;font-size:14px;gap:2px}
+.serie-card.prox .sc-cand span{font-size:22px}
+.serie-card.prox .sc-cand small{color:#fff;font-size:12.5px;font-weight:600;-webkit-line-clamp:unset;display:block}
+.serie-card.prox{cursor:default}
+.serie-tele{margin-top:16px}
+.serie-player{position:fixed;inset:0;z-index:200;background:#14122a;display:grid;place-items:start center;overflow-y:auto;padding:12px}
+.serie-player[hidden]{display:none}
+.sp-caja{width:100%;max-width:820px;display:grid;gap:12px;color:#fff;position:relative;padding-top:44px}
+.sp-cerrar{position:absolute;top:0;right:0;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
+.sp-video{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.sp-video iframe{width:100%;height:100%;border:0;display:block}
+.sp-info{display:grid;gap:6px}
+.sp-info small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffc93c;font-size:12px}
+.sp-info h3{margin:0;font-family:var(--titulo);font-weight:400;font-size:30px;text-transform:uppercase}
+.sp-info p{margin:0;font-size:14.5px;line-height:1.5;opacity:.92}
+.sp-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sp-botones .btn:not(.sec){background:var(--amarillo);color:#17171c;border:0}
+.sp-botones .btn.sec{background:#fff;color:#17171c;text-decoration:none}
+:root:not(.fin-gira) .serie-banner{display:none}
 .modo-chip{display:inline-flex;align-items:center;gap:4px;background:var(--p-durazno);color:#17171c;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin-top:4px}
 .regresiva{color:#fff;background:
     radial-gradient(45% 55% at 0% 0%,#f5b301 0 35%,rgba(245,179,1,0) 70%),
@@ -809,6 +864,10 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       <p>Gracias a nuestras familias, a los que nos alentaron desde lejos y a cada persona que nos abrió las puertas en México.</p>
       <p class="cierre-fin"><b>¡Aguyje! Esto recién empieza. 💛</b><small>Acuarela Mimbi · Gira México 2026</small></p>
     </div>
+    <a class="serie-banner" id="serie-banner" href="#serie" data-vista="serie" data-ev="serie: abrió desde el banner del inicio">
+      <img src="serie/hero.jpg?v=1" alt="" loading="lazy">
+      <span class="sb-txt"><small>Acuarela Mimbi</small><b>La serie</b><span>Gira México 2026, capítulo a capítulo</span><i class="sb-btn">▶ Ver la serie</i></span>
+    </a>
     <div class="en-escenario" data-escenario hidden></div>
     <div class="regresiva" id="regresiva" hidden>
       <button type="button" class="r-voz" id="r-voz" aria-label="Escuchar cuánto falta" data-ev="inicio: escuchó la cuenta regresiva" hidden>🔊</button>
@@ -844,6 +903,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       </div>
     </div>
     <div class="menu grilla" id="menu">
+      <a class="mosaico c-amarillo" href="#serie" data-vista="serie"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><b>La serie</b><small>Los capítulos de la gira</small></a>
       <a class="mosaico c-durazno" href="#recorrido" data-vista="recorrido"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="txt"><b>Recorrido</b><small>Vuelos, fechas y el festival</small></span></a>
       <a class="mosaico c-celeste solo-grupo fin-oculto" href="#mi-lista" data-vista="mi-lista"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="txt"><b>Qué llevar</b><small>Tu lista de equipaje</small></span></a>
       <a class="mosaico c-lila" href="#repertorio" data-vista="repertorio"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="txt"><b>Repertorio</b><small>Cuadros y música del espectáculo</small></span></a>
@@ -866,6 +926,23 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   </section>
 
   <!-- RECORRIDO -->
+  <section class="vista" id="vista-serie" hidden>
+    <div class="serie-hero" id="serie-hero"></div>
+    <div class="serie-fila"><h3>Capítulos</h3><div class="serie-carril" id="serie-caps"></div></div>
+    <div class="serie-fila"><h3>Shows completos</h3><p class="nota">Cada función entera, sin cortes.</p><div class="serie-carril" id="serie-shows"></div></div>
+    <p class="nota serie-tele">📺 ¿Querés verla en la tele? Tocá <b>Ver en YouTube</b> y, en la app de YouTube, el botón de transmitir.</p>
+  </section>
+  <div class="serie-player" id="serie-player" hidden role="dialog" aria-modal="true" aria-label="Reproductor">
+    <div class="sp-caja">
+      <button type="button" class="sp-cerrar" id="sp-cerrar" aria-label="Cerrar">✕</button>
+      <div class="sp-video" id="sp-video"></div>
+      <div class="sp-info">
+        <small id="sp-num"></small><h3 id="sp-tit"></h3><p id="sp-sin"></p>
+        <div class="sp-botones"><a class="btn sec" id="sp-yt" target="_blank" rel="noopener" data-ev="serie: abrió en YouTube">▶ Ver en YouTube o en la tele</a><button type="button" class="btn" id="sp-sig" hidden>Siguiente capítulo ›</button></div>
+      </div>
+    </div>
+  </div>
+
   <section class="vista" id="vista-recorrido">
     <div class="bloque">
       <span class="etiqueta">El viaje</span>
@@ -1702,6 +1779,14 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   // Modo familia y amigos abierto a todos desde el 27/11. El modo grupo pide contraseña una vez por celular.
   const FAMILIA_ABIERTA = true;
   const MURO_ABIERTO = true;
+  // La serie: oculta para todos hasta publicarla. Se ve solo en el celular que entró con ...?serie-prueba
+  // (y se vuelve a ocultar con ...?serie-cerrar). Para abrirla a todos: SERIE_ABIERTA = true.
+  const SERIE_ABIERTA = false;
+  if (/[?&]serie-(prueba|cerrar)\b/.test(location.search)) {
+    escribir("serie-prueba", /serie-prueba/.test(location.search));
+    try { history.replaceState(null, "", location.pathname + (/serie-prueba/.test(location.search) ? "#serie" : location.hash)); } catch (e) {}
+  }
+  const verSerie = SERIE_ABIERTA || leer("serie-prueba", false);
   // La contraseña no está escrita acá: solo su huella (SHA-256 con prefijo). Al acertar se guarda "grupo-ok".
   const CLAVE_HUELLA = "b629f6f25da20bbdad9e488ef432a81c6b5406c5368f22325e722571e62fe6dc";
   let pedirClave = false;
@@ -1745,8 +1830,9 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   aplicarTema(leer("info-tema", "auto"));
 
   // ---------- Navegación ----------
-  const vistas = ["inicio", "recorrido", "lugares", "tips", "plata", "mi-lista", "repertorio", "masterclass", "familias", "seguir", "elenco", "juego", "fotos", "muro", "emergencias", "instalar"];
+  const vistas = ["inicio", "serie", "recorrido", "lugares", "tips", "plata", "mi-lista", "repertorio", "masterclass", "familias", "seguir", "elenco", "juego", "fotos", "muro", "emergencias", "instalar"];
   const BLOQUEADAS = ["seguir"];
+  if (!verSerie) { BLOQUEADAS.push("serie"); document.querySelectorAll('[data-vista="serie"]').forEach(a => a.remove()); }
   if (!MURO_ABIERTO && !leer("app-modo-enlace", false)) { BLOQUEADAS.push("muro"); $("#mosaico-muro").remove(); } // "familias" reabierta 22/11 para el modo familia
   const nombres = {};
   document.querySelectorAll(".mosaico").forEach(a => { nombres[a.dataset.vista] = a.querySelector("b").textContent; });
@@ -3175,6 +3261,93 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     document.querySelectorAll("#vista-juego [data-atema]").forEach(b => b.addEventListener("click", () => { tema = b.dataset.atema; escribir("ahorcado-tema", tema); vistas = []; nueva(); }));
     $("#a-nueva").addEventListener("click", nueva);
     document.addEventListener("ahorcado-abrir", () => { if (!actual || fin) nueva(); else pintar(); });
+  })();
+
+  // ---------- La serie: capítulos en YouTube, embebidos en la app ----------
+  // Para estrenar un capítulo: poner su id de YouTube en yt (lo que va después de "v=" o de "youtu.be/")
+  // y, si se quiere programar, la fecha en estreno ("2026-12-20"). Antes de esa fecha se ve como "Próximamente".
+  // Regla: no mostrar cuántos capítulos son ni adelantar el final; solo se ve el próximo.
+  const SERIE = {
+    caps: [
+      { n: 0, t: "Tráiler", sub: "Capítulo 0", sin: "Quiénes somos y qué fuimos a hacer a México: la presentación de la gira.", dura: "2 min", yt: "", estreno: "", img: "serie/cap0.jpg" },
+      { n: 1, t: "Rumbo a México", sin: "El ensayo abierto con las familias, la misa de bendición y el viaje: Asunción, Panamá, Guadalajara y Puerto Vallarta.", dura: "15 min", yt: "", estreno: "", img: "serie/cap1.jpg" },
+      { n: 2, t: "Ruiz", sin: "Nuestro primer show en México.", dura: "35 min", yt: "", estreno: "", img: "serie/cap2.jpg" },
+      { n: 3, t: "Carleño", sin: "", dura: "", yt: "", estreno: "", img: "" },
+      { n: 4, t: "Aután", sin: "", dura: "", yt: "", estreno: "", img: "" },
+      { n: 5, t: "Puga", sin: "", dura: "", yt: "", estreno: "", img: "" },
+      { n: 6, t: "Santiago Ixcuintla", sin: "", dura: "", yt: "", estreno: "", img: "" },
+      { n: 7, t: "Villa Hidalgo", sin: "", dura: "", yt: "", estreno: "", img: "" },
+      { n: 8, t: "Villa Juárez", sin: "", dura: "", yt: "", estreno: "", img: "" },
+      { n: 9, t: "Rosa Morada", sin: "", dura: "", yt: "", estreno: "", img: "" },
+      { n: 10, t: "", sin: "", dura: "", yt: "", estreno: "", img: "", final: true },
+    ],
+    shows: [
+      { t: "Carleño", fecha: "5 de diciembre", dura: "26 min", yt: "", estreno: "", img: "serie/show-carleno.jpg" },
+    ],
+  };
+  (() => {
+    const hoyIso = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Asuncion" });
+    const listo = x => !!x.yt && (!x.estreno || hoyIso() >= x.estreno);
+    const fechaTxt = f => f ? new Date(f + "T12:00:00").toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }) : "";
+    let vistos = leer("serie-vistos", {});
+    const caps = () => SERIE.caps.filter(listo);
+    const proximo = () => SERIE.caps.find(c => !listo(c));
+    const numTxt = c => c.n === 0 ? "Tráiler" : "Capítulo " + c.n;
+    // Qué conviene ver ahora: el primero sin ver; si vio todos, el último estrenado.
+    const sugerido = () => { const l = caps(); return l.find(c => !vistos[c.n]) || l[l.length - 1]; };
+    function abrir(c, esShow) {
+      const p = $("#serie-player");
+      $("#sp-video").replaceChildren(el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&playsinline=1&modestbranding=1", title: c.t, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "" }));
+      $("#sp-num").textContent = esShow ? "Show completo · " + c.fecha : "Capítulo " + c.n;
+      $("#sp-tit").textContent = c.t;
+      $("#sp-sin").textContent = esShow ? "La función entera, sin cortes." : c.sin;
+      $("#sp-yt").href = "https://www.youtube.com/watch?v=" + c.yt;
+      const sig = !esShow && caps().find(x => x.n > c.n);
+      $("#sp-sig").hidden = !sig;
+      $("#sp-sig").onclick = () => sig && abrir(sig);
+      p.hidden = false; document.body.style.overflow = "hidden";
+      if (!esShow) { vistos[c.n] = 1; escribir("serie-vistos", vistos); }
+      enviar({ path: "evento", title: "serie › abrió " + (esShow ? "show " + c.t : numTxt(c)), event: true });
+    }
+    function cerrar() { $("#serie-player").hidden = true; $("#sp-video").textContent = ""; document.body.style.overflow = ""; pintar(); }
+    $("#sp-cerrar").addEventListener("click", cerrar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#serie-player").hidden) cerrar(); });
+    function tarjeta(c, esShow) {
+      const ok = listo(c);
+      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=1", alt: "", loading: "lazy" }) : null);
+      if (ok) {
+        if (!esShow) img.append(el("span", { class: "sc-num", text: c.n === 0 ? "▶" : String(c.n) }));
+        if (c.dura) img.append(el("span", { class: "sc-dura", text: c.dura }));
+        if (!esShow && vistos[c.n]) img.append(el("span", { class: "sc-visto", text: "✓ Visto" }), el("i", { class: "sc-barra" }));
+      } else {
+        img.append(el("span", { class: "sc-cand" }, el("span", { text: "🔒" }), "Próximamente", c.estreno ? el("small", { text: fechaTxt(c.estreno) }) : null));
+      }
+      const titulo = esShow ? c.t + " · " + c.fecha : (ok || !c.final ? numTxt(c) + (c.n ? " · " + c.t : "") : "Próximo capítulo");
+      return el("button", { type: "button", class: "serie-card" + (ok ? "" : " prox"), disabled: ok ? null : "", "data-sin-ev": "", onclick: ok ? () => abrir(c, esShow) : null },
+        img, el("b", { text: titulo }), el("small", { text: ok ? (esShow ? "Show completo" : c.sin) : (c.final ? "Se viene…" : "Se viene…") }));
+    }
+    function pintar() {
+      const l = caps(), sg = sugerido(), px = proximo();
+      const h = $("#serie-hero");
+      const fondo = (sg && sg.img) || "serie/hero.jpg";
+      const algunVisto = l.some(c => vistos[c.n]);
+      const play = sg ? (algunVisto && vistos[sg.n] ? "▶ Volver a ver " : algunVisto ? "▶ Seguir con el " : "▶ Ver el ") + (sg.n === 0 ? "tráiler" : "capítulo " + sg.n) : null;
+      const tr = SERIE.caps[0];
+      h.replaceChildren(el("img", { src: fondo + "?v=1", alt: "" }),
+        el("div", { class: "sh-txt" },
+          el("span", { class: "acento-txt", text: "Acuarela Mimbi" }),
+          el("h2", { text: "La serie" }),
+          el("span", { class: "sh-meta", text: "Gira México 2026" + (l.length ? " · " + (sg.n === 0 ? "Tráiler" : "Capítulo " + sg.n + ": " + sg.t) : "") }),
+          el("p", { text: l.length ? (sg.sin || "") : "Muy pronto, acá vas a poder ver la gira capítulo a capítulo." + (px && px.estreno ? " Primer estreno: " + fechaTxt(px.estreno) + "." : "") }),
+          el("div", { class: "sh-botones" },
+            play ? el("button", { type: "button", class: "sh-play", onclick: () => abrir(sg) }, play) : null,
+            listo(tr) && sg !== tr ? el("button", { type: "button", class: "sh-sec", onclick: () => abrir(tr) }, "Tráiler") : null)));
+      $("#serie-caps").replaceChildren(...l.map(c => tarjeta(c)), ...(px ? [tarjeta(px)] : []));
+      const sh = SERIE.shows.filter(listo), spx = SERIE.shows.find(x => !listo(x));
+      $("#serie-shows").replaceChildren(...sh.map(c => tarjeta(c, true)), ...(spx ? [tarjeta(spx, true)] : []));
+    }
+    pintar();
+    window.addEventListener("hashchange", () => { if (location.hash === "#serie") pintar(); });
   })();
 
   // ---------- Cuenta regresiva y relojes ----------
