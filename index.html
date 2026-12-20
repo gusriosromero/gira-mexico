@@ -3329,6 +3329,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       { n: 9, t: "Rosamorada", sin: "", dura: "", yt: "", estreno: "", img: "" },
     ],
     shows: [
+      { t: "Ruiz", fecha: "4 de diciembre", dura: "", yt: "", estreno: "", img: "serie/cap2.jpg" },
       { t: "Carleño", fecha: "5 de diciembre", dura: "26 min", yt: "", estreno: "", img: "serie/show-carleno.jpg" },
     ],
   };
@@ -3402,8 +3403,8 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
             play ? el("button", { type: "button", class: "sh-play", onclick: () => abrir(sg) }, play) : null,
             listo(tr) && sg !== tr ? el("button", { type: "button", class: "sh-sec", onclick: () => abrir(tr) }, "Tráiler") : null)));
       $("#serie-caps").replaceChildren(...l.map(c => episodio(c)), ...(px ? [episodio(px)] : []));
-      const sh = SERIE.shows.filter(listo), spx = SERIE.shows.find(x => !listo(x));
-      $("#serie-shows").replaceChildren(...sh.map(c => tarjeta(c, true)), ...(spx ? [tarjeta(spx, true)] : []));
+      // Shows completos: se ven todos los cargados en la lista (los que no están listos, con candado)
+      $("#serie-shows").replaceChildren(...SERIE.shows.map(c => tarjeta(c, true)));
     }
     pintar();
     window.addEventListener("hashchange", () => { if (location.hash === "#serie") pintar(); });
