@@ -157,6 +157,11 @@ button{font:inherit;color:inherit}
 #vista-serie .serie-hero::after{background:linear-gradient(0deg,#14122a 0,rgba(20,18,42,.7) 38%,rgba(20,18,42,0) 70%),linear-gradient(180deg,rgba(20,18,42,.55),transparent 22%)}
 #vista-serie .sh-txt{left:20px;right:20px;bottom:10px;text-align:center;justify-items:center}
 #vista-serie .sh-txt h2{font-size:52px}
+/* Portada con foto grupal: la foto arriba a lo ancho y el texto debajo, sin tapar caras */
+#vista-serie .serie-hero{aspect-ratio:auto;max-height:none;display:block;overflow:visible}
+#vista-serie .serie-hero img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:62vh;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+#vista-serie .serie-hero::after{display:none}
+#vista-serie .sh-txt{position:relative;left:auto;right:auto;bottom:auto;margin-top:-34px;padding:0 20px 8px}
 #vista-serie .sh-txt p{max-width:480px}
 #vista-serie .sh-botones{justify-content:center;width:100%}
 #vista-serie .sh-botones button{flex:1 1 0;max-width:220px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -3352,7 +3357,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#serie-player").hidden) cerrar(); });
     function tarjeta(c, esShow) {
       const ok = listo(c);
-      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=3", alt: "", loading: "lazy" }) : null);
+      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=4", alt: "", loading: "lazy" }) : null);
       if (ok) {
         if (!esShow) img.append(el("span", { class: "sc-num", text: c.n === 0 ? "▶" : String(c.n) }));
         if (c.dura) img.append(el("span", { class: "sc-dura", text: c.dura }));
@@ -3366,7 +3371,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     }
     function episodio(c) {
       const ok = listo(c);
-      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=3", alt: "", loading: "lazy" }) : null);
+      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=4", alt: "", loading: "lazy" }) : null);
       if (ok) { img.append(el("span", { class: "sc-play", "aria-hidden": "true", text: "▶" })); if (vistos[c.n]) img.append(el("i", { class: "sc-barra" })); }
       else img.append(el("span", { class: "sc-cand", text: "🔒" }));
       const num = ok || !c.final ? numTxt(c) : "Próximo capítulo";
@@ -3382,7 +3387,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       const algunVisto = l.some(c => vistos[c.n]);
       const play = sg ? (algunVisto && vistos[sg.n] ? "▶ Volver a ver" : algunVisto ? "▶ Seguir viendo" : "▶ Ver ahora") : null;
       const tr = SERIE.caps[0];
-      h.replaceChildren(el("img", { src: fondo + "?v=3", alt: "" }),
+      h.replaceChildren(el("img", { src: fondo + "?v=4", alt: "" }),
         el("div", { class: "sh-txt" },
           el("h2", { text: "Jaha México" }),
           el("span", { class: "acento-txt", text: "con Acuarela Mimbi" }),
