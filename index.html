@@ -3306,7 +3306,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   // El capítulo final es secreto: NO va en esta lista hasta que se estrene (la lista visible termina en Rosamorada).
   const SERIE = {
     caps: [
-      { n: -1, t: "Jaha México", sin: "Se viene JAHA MÉXICO, la serie de la gira de Acuarela Mimbi por Nayarit. Los shows completos y lo mejor de cada viaje.", dura: "1 min", yt: "437DfKAguCk", estreno: "", img: "serie/hero.jpg", vertical: true },
+      { n: -1, t: "Jaha México", sin: "Se viene JAHA MÉXICO, la serie de la gira de Acuarela Mimbi por Nayarit. Los shows completos y lo mejor de cada viaje.", dura: "1 min", yt: "437DfKAguCk", estreno: "", img: "serie/trailer.jpg", vertical: true },
       { n: 0, t: "La presentación de la gira", sin: "Quiénes somos y qué fuimos a hacer a México: la presentación de la gira.", dura: "2 min", yt: "bCprMziCYQg", estreno: "", img: "serie/cap0.jpg" },
       { n: 1, t: "Rumbo a México", sin: "El ensayo abierto con las familias, la misa de bendición y el viaje: Asunción, Panamá, Guadalajara y Puerto Vallarta.", dura: "15 min", yt: "", estreno: "", img: "serie/cap1.jpg" },
       { n: 2, t: "Ruiz", sin: "Nuestro primer show en México.", dura: "35 min", yt: "", estreno: "", img: "serie/cap2.jpg" },
@@ -3352,7 +3352,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#serie-player").hidden) cerrar(); });
     function tarjeta(c, esShow) {
       const ok = listo(c);
-      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=1", alt: "", loading: "lazy" }) : null);
+      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=2", alt: "", loading: "lazy" }) : null);
       if (ok) {
         if (!esShow) img.append(el("span", { class: "sc-num", text: c.n === 0 ? "▶" : String(c.n) }));
         if (c.dura) img.append(el("span", { class: "sc-dura", text: c.dura }));
@@ -3366,7 +3366,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     }
     function episodio(c) {
       const ok = listo(c);
-      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=1", alt: "", loading: "lazy" }) : null);
+      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=2", alt: "", loading: "lazy" }) : null);
       if (ok) { img.append(el("span", { class: "sc-play", "aria-hidden": "true", text: "▶" })); if (vistos[c.n]) img.append(el("i", { class: "sc-barra" })); }
       else img.append(el("span", { class: "sc-cand", text: "🔒" }));
       const num = ok || !c.final ? numTxt(c) : "Próximo capítulo";
@@ -3382,7 +3382,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       const algunVisto = l.some(c => vistos[c.n]);
       const play = sg ? (algunVisto && vistos[sg.n] ? "▶ Volver a ver" : algunVisto ? "▶ Seguir viendo" : "▶ Ver ahora") : null;
       const tr = SERIE.caps[0];
-      h.replaceChildren(el("img", { src: fondo + "?v=1", alt: "" }),
+      h.replaceChildren(el("img", { src: fondo + "?v=2", alt: "" }),
         el("div", { class: "sh-txt" },
           el("h2", { text: "Jaha México" }),
           el("span", { class: "acento-txt", text: "con Acuarela Mimbi" }),
