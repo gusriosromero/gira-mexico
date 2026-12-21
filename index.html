@@ -147,6 +147,7 @@ button{font:inherit;color:inherit}
 .sp-info p{margin:0;font-size:14.5px;line-height:1.5;opacity:.92}
 .sp-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .sp-botones .btn:not(.sec){background:var(--amarillo);color:#17171c;border:0}
+.sp-copiado{color:#ffc93c !important;margin:6px 0 0}
 .sp-botones .btn.sec{background:#fff;color:#17171c;text-decoration:none}
 
 /* Modo cine: la sección entera oscura, portada de borde a borde, capítulos en lista */
@@ -974,8 +975,8 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   <section class="vista" id="vista-serie" hidden>
     <div class="serie-hero" id="serie-hero"></div>
     <div class="serie-fila"><h3>Capítulos</h3><div class="serie-lista" id="serie-caps"></div></div>
-    <div class="serie-fila" id="serie-extras-fila"><h3>Extras</h3><p class="nota">Lo que vivimos antes y después del viaje.</p><div class="serie-carril" id="serie-extras"></div></div>
     <div class="serie-fila"><h3>Shows completos</h3><p class="nota">Cada función entera, sin cortes.</p><div class="serie-carril" id="serie-shows"></div></div>
+    <div class="serie-fila" id="serie-extras-fila"><h3>Extras</h3><p class="nota">Lo que vivimos antes y después del viaje.</p><div class="serie-carril" id="serie-extras"></div></div>
     <p class="nota serie-tele">📺 ¿Querés verla en la tele? Tocá <b>Ver en YouTube</b> y, en la app de YouTube, el botón de transmitir.</p>
   </section>
   <div class="serie-player" id="serie-player" hidden role="dialog" aria-modal="true" aria-label="Reproductor">
@@ -984,7 +985,8 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       <div class="sp-video" id="sp-video"></div>
       <div class="sp-info">
         <small id="sp-num"></small><h3 id="sp-tit"></h3><p id="sp-sin"></p>
-        <div class="sp-botones"><a class="btn sec" id="sp-yt" target="_blank" rel="noopener" data-ev="serie: abrió en YouTube">▶ Ver en YouTube o en la tele</a><button type="button" class="btn" id="sp-sig" hidden>Siguiente capítulo ›</button></div>
+        <div class="sp-botones"><a class="btn sec" id="sp-yt" target="_blank" rel="noopener" data-ev="serie: abrió en YouTube">▶ Ver en YouTube o en la tele</a><button type="button" class="btn sec" id="sp-compartir" data-ev="serie: compartió un video">↗ Compartir</button><button type="button" class="btn" id="sp-sig" hidden>Siguiente capítulo ›</button></div>
+        <p class="nota sp-copiado" id="sp-copiado" hidden>Enlace copiado. Pegalo donde quieras.</p>
       </div>
     </div>
   </div>
@@ -3356,6 +3358,13 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       $("#sp-tit").textContent = c.t;
       $("#sp-sin").textContent = esShow === "extra" ? (c.sin || "") : esShow ? "La función entera, sin cortes." : c.sin;
       $("#sp-yt").href = "https://www.youtube.com/watch?v=" + c.yt;
+      $("#sp-copiado").hidden = true;
+      $("#sp-compartir").onclick = async () => {
+        const nombre = esShow === "extra" ? c.t : esShow ? "Show completo en " + c.t : (c.n < 0 ? "Tráiler" : "Capítulo " + c.n + ": " + c.t);
+        const texto = "Jaha México · " + nombre + "\n▶ https://youtu.be/" + c.yt + "\n\nToda la serie de la gira de Acuarela Mimbi: https://gusriosromero.github.io/gira-mexico/#serie";
+        try { if (navigator.share) { await navigator.share({ text: texto }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(texto); $("#sp-copiado").hidden = false; } catch (e) {}
+      };
       const sig = !esShow && caps().find(x => x.n > c.n);
       $("#sp-sig").hidden = !sig;
       $("#sp-sig").onclick = () => sig && abrir(sig);
