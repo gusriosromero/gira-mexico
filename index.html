@@ -902,7 +902,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   <!-- INICIO -->
   <section class="vista" id="vista-inicio">
     <a class="serie-banner" id="serie-banner" href="#serie" data-vista="serie" data-ev="serie: abrió desde el banner del inicio">
-      <img src="serie/hero.jpg?v=4" alt="">
+      <img src="serie/hero.jpg?v=5" alt="">
       <span class="sb-nuevo">Nuevo · Estreno</span>
       <span class="sb-txt"><small>La serie de la gira</small><b>Jaha México</b><span>Los shows completos y lo mejor de cada viaje</span><i class="sb-btn">▶ Ver el tráiler</i></span>
     </a>
@@ -974,6 +974,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   <section class="vista" id="vista-serie" hidden>
     <div class="serie-hero" id="serie-hero"></div>
     <div class="serie-fila"><h3>Capítulos</h3><div class="serie-lista" id="serie-caps"></div></div>
+    <div class="serie-fila" id="serie-extras-fila" hidden><h3>Extras</h3><p class="nota">Lo que vivimos antes y después del viaje.</p><div class="serie-carril" id="serie-extras"></div></div>
     <div class="serie-fila"><h3>Shows completos</h3><p class="nota">Cada función entera, sin cortes.</p><div class="serie-carril" id="serie-shows"></div></div>
     <p class="nota serie-tele">📺 ¿Querés verla en la tele? Tocá <b>Ver en YouTube</b> y, en la app de YouTube, el botón de transmitir.</p>
   </section>
@@ -3328,6 +3329,10 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       { n: 8, t: "Villa Juárez", sin: "", dura: "", yt: "", estreno: "", img: "" },
       { n: 9, t: "Rosamorada", sin: "", dura: "", yt: "", estreno: "", img: "" },
     ],
+    // Extras: la fila aparece recién cuando está estrenado el capítulo "despues"; cada extra, cuando tiene yt
+    extras: [
+      { t: "Saludo de las familias", fecha: "Antes del viaje", dura: "", yt: "sCiEOrGpENc", estreno: "", img: "", despues: 1 },
+    ],
     shows: [
       { t: "Ruiz", fecha: "4 de diciembre", dura: "", yt: "", estreno: "", img: "serie/cap2.jpg" },
       { t: "Carleño", fecha: "5 de diciembre", dura: "26 min", yt: "", estreno: "", img: "serie/show-carleno.jpg" },
@@ -3347,23 +3352,24 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       const p = $("#serie-player");
       $("#sp-video").classList.toggle("vertical", !!c.vertical);
       $("#sp-video").replaceChildren(el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&playsinline=1&modestbranding=1", title: c.t, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "" }));
-      $("#sp-num").textContent = esShow ? "Show completo · " + c.fecha : numTxt(c);
+      $("#sp-num").textContent = esShow === "extra" ? "Extra · " + c.fecha : esShow ? "Show completo · " + c.fecha : numTxt(c);
       $("#sp-tit").textContent = c.t;
-      $("#sp-sin").textContent = esShow ? "La función entera, sin cortes." : c.sin;
+      $("#sp-sin").textContent = esShow === "extra" ? (c.sin || "") : esShow ? "La función entera, sin cortes." : c.sin;
       $("#sp-yt").href = "https://www.youtube.com/watch?v=" + c.yt;
       const sig = !esShow && caps().find(x => x.n > c.n);
       $("#sp-sig").hidden = !sig;
       $("#sp-sig").onclick = () => sig && abrir(sig);
       p.hidden = false; document.body.style.overflow = "hidden";
       if (!esShow) { vistos[c.n] = 1; escribir("serie-vistos", vistos); }
-      enviar({ path: "evento", title: "serie › abrió " + (esShow ? "show " + c.t : numTxt(c)), event: true });
+      enviar({ path: "evento", title: "serie › abrió " + (esShow === "extra" ? "extra " + c.t : esShow ? "show " + c.t : numTxt(c)), event: true });
     }
     function cerrar() { $("#serie-player").hidden = true; $("#sp-video").textContent = ""; document.body.style.overflow = ""; pintar(); }
     $("#sp-cerrar").addEventListener("click", cerrar);
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#serie-player").hidden) cerrar(); });
     function tarjeta(c, esShow) {
       const ok = listo(c);
-      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=4", alt: "", loading: "lazy" }) : null);
+      const src = c.img ? c.img + "?v=5" : (c.yt ? "https://i.ytimg.com/vi/" + c.yt + "/hqdefault.jpg" : "");
+      const img = el("div", { class: "sc-img" }, src ? el("img", { src, alt: "", loading: "lazy" }) : null);
       if (ok) {
         if (!esShow) img.append(el("span", { class: "sc-num", text: c.n === 0 ? "▶" : String(c.n) }));
         if (c.dura) img.append(el("span", { class: "sc-dura", text: c.dura }));
@@ -3371,13 +3377,13 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       } else {
         img.append(el("span", { class: "sc-cand" }, el("span", { text: "🔒" }), "Próximamente", c.estreno ? el("small", { text: fechaTxt(c.estreno) }) : null));
       }
-      const titulo = esShow ? c.t + " · " + c.fecha : (ok || !c.final ? numTxt(c) + (c.n ? " · " + c.t : "") : "Próximo capítulo");
+      const titulo = esShow === "extra" ? c.t : esShow ? c.t + " · " + c.fecha : (ok || !c.final ? numTxt(c) + (c.n ? " · " + c.t : "") : "Próximo capítulo");
       return el("button", { type: "button", class: "serie-card" + (ok ? "" : " prox"), disabled: ok ? null : "", "data-sin-ev": "", onclick: ok ? () => abrir(c, esShow) : null },
-        img, el("b", { text: titulo }), el("small", { text: ok ? (esShow ? "Show completo" : c.sin) : (c.final ? "Se viene…" : "Se viene…") }));
+        img, el("b", { text: titulo }), el("small", { text: ok ? (esShow === "extra" ? "Extra · " + c.fecha : esShow ? "Show completo" : c.sin) : (c.final ? "Se viene…" : "Se viene…") }));
     }
     function episodio(c) {
       const ok = listo(c);
-      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=4", alt: "", loading: "lazy" }) : null);
+      const img = el("div", { class: "sc-img" }, c.img ? el("img", { src: c.img + "?v=5", alt: "", loading: "lazy" }) : null);
       if (ok) { img.append(el("span", { class: "sc-play", "aria-hidden": "true", text: "▶" })); if (vistos[c.n]) img.append(el("i", { class: "sc-barra" })); }
       else img.append(el("span", { class: "sc-cand", text: "🔒" }));
       const num = ok || !c.final ? numTxt(c) : "Próximo capítulo";
@@ -3393,7 +3399,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       const algunVisto = l.some(c => vistos[c.n]);
       const play = sg ? (algunVisto && vistos[sg.n] ? "▶ Volver a ver" : algunVisto ? "▶ Seguir viendo" : "▶ Ver ahora") : null;
       const tr = SERIE.caps[0];
-      h.replaceChildren(el("img", { src: fondo + "?v=4", alt: "" }),
+      h.replaceChildren(el("img", { src: fondo + "?v=5", alt: "" }),
         el("div", { class: "sh-txt" },
           el("h2", { text: "Jaha México" }),
           el("span", { class: "acento-txt", text: "con Acuarela Mimbi" }),
@@ -3405,6 +3411,10 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       $("#serie-caps").replaceChildren(...l.map(c => episodio(c)), ...(px ? [episodio(px)] : []));
       // Shows completos: se ven todos los cargados en la lista (los que no están listos, con candado)
       $("#serie-shows").replaceChildren(...SERIE.shows.map(c => tarjeta(c, true)));
+      const capListo = n => SERIE.caps.some(c => c.n === n && listo(c));
+      const ex = SERIE.extras.filter(x => capListo(x.despues) && listo(x));
+      $("#serie-extras-fila").hidden = !ex.length;
+      $("#serie-extras").replaceChildren(...ex.map(c => tarjeta(c, "extra")));
     }
     pintar();
     window.addEventListener("hashchange", () => { if (location.hash === "#serie") pintar(); });
