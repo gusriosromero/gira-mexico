@@ -974,7 +974,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
   <section class="vista" id="vista-serie" hidden>
     <div class="serie-hero" id="serie-hero"></div>
     <div class="serie-fila"><h3>Capítulos</h3><div class="serie-lista" id="serie-caps"></div></div>
-    <div class="serie-fila" id="serie-extras-fila" hidden><h3>Extras</h3><p class="nota">Lo que vivimos antes y después del viaje.</p><div class="serie-carril" id="serie-extras"></div></div>
+    <div class="serie-fila" id="serie-extras-fila"><h3>Extras</h3><p class="nota">Lo que vivimos antes y después del viaje.</p><div class="serie-carril" id="serie-extras"></div></div>
     <div class="serie-fila"><h3>Shows completos</h3><p class="nota">Cada función entera, sin cortes.</p><div class="serie-carril" id="serie-shows"></div></div>
     <p class="nota serie-tele">📺 ¿Querés verla en la tele? Tocá <b>Ver en YouTube</b> y, en la app de YouTube, el botón de transmitir.</p>
   </section>
@@ -3412,7 +3412,8 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       // Shows completos: se ven todos los cargados en la lista (los que no están listos, con candado)
       $("#serie-shows").replaceChildren(...SERIE.shows.map(c => tarjeta(c, true)));
       const capListo = n => SERIE.caps.some(c => c.n === n && listo(c));
-      const ex = SERIE.extras.filter(x => capListo(x.despues) && listo(x));
+      // Los extras se ven siempre; quedan con candado hasta que se estrene su capítulo
+      const ex = SERIE.extras.map(x => ({ ...x, img: x.img || (x.yt ? "https://i.ytimg.com/vi/" + x.yt + "/hqdefault.jpg" : ""), yt: capListo(x.despues) ? x.yt : "" }));
       $("#serie-extras-fila").hidden = !ex.length;
       $("#serie-extras").replaceChildren(...ex.map(c => tarjeta(c, "extra")));
     }
