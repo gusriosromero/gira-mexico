@@ -141,6 +141,7 @@ button{font:inherit;color:inherit}
 .sp-video{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .sp-video.vertical{aspect-ratio:9/16;width:auto;height:min(68vh,calc((100vw - 32px)*16/9));margin:0 auto}
 .sp-video iframe{width:100%;height:100%;border:0;display:block}
+.sp-video:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
 .sp-info{display:grid;gap:6px}
 .sp-info small{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffc93c;font-size:12px}
 .sp-info h3{margin:0;font-family:var(--titulo);font-weight:400;font-size:30px;text-transform:uppercase}
@@ -994,7 +995,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       <div class="sp-video" id="sp-video"></div>
       <div class="sp-info">
         <small id="sp-num"></small><h3 id="sp-tit"></h3><p id="sp-sin"></p>
-        <div class="sp-botones"><a class="btn sec" id="sp-yt" target="_blank" rel="noopener" data-ev="serie: abrió en YouTube">▶ Ver en YouTube o en la tele</a><button type="button" class="btn" id="sp-sig" hidden>Siguiente capítulo ›</button></div>
+        <div class="sp-botones"><button type="button" class="btn" id="sp-girar" hidden data-ev="serie: pantalla completa">⛶ Ver en pantalla completa</button><a class="btn sec" id="sp-yt" target="_blank" rel="noopener" data-ev="serie: abrió en YouTube">▶ Ver en YouTube o en la tele</a><button type="button" class="btn" id="sp-sig" hidden>Siguiente capítulo ›</button></div>
         <div class="sp-compartir">
           <b>Compartilo</b>
           <div class="sp-redes">
@@ -3370,7 +3371,9 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     function abrir(c, esShow) {
       const p = $("#serie-player");
       $("#sp-video").classList.toggle("vertical", !!c.vertical);
-      $("#sp-video").replaceChildren(el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&playsinline=1&modestbranding=1", title: c.t, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "" }));
+      // Pantalla completa + horizontal de un toque: solo donde el teléfono lo permite (Android). En iPhone no aparece.
+      $("#sp-girar").hidden = !(PUEDE_GIRAR && !c.vertical);
+      $("#sp-video").replaceChildren(el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1", title: c.t, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "" }));
       $("#sp-num").textContent = esShow === "extra" ? "Extra · " + c.fecha : esShow ? "Show completo · " + c.fecha : numTxt(c);
       $("#sp-tit").textContent = c.t;
       $("#sp-sin").textContent = esShow === "extra" ? (c.sin || "") : esShow ? "La función entera, sin cortes." : c.sin;
@@ -3443,7 +3446,16 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       aviso.textContent = "Se bajó la imagen y el enlace quedó copiado. Subí la imagen a tu estado o historia y pegá el enlace.";
       aviso.hidden = false;
     }
-    function cerrar() { $("#serie-player").hidden = true; $("#sp-video").textContent = ""; document.body.style.overflow = ""; pintar(); }
+    const PUEDE_GIRAR = !!(document.documentElement.requestFullscreen && screen.orientation && screen.orientation.lock) && matchMedia("(pointer:coarse)").matches && !/iPhone|iPod/.test(navigator.userAgent);
+    $("#sp-girar").addEventListener("click", async () => {
+      const v = $("#sp-video");
+      try { await v.requestFullscreen({ navigationUI: "hide" }); } catch (e) { return; }
+      try { await screen.orientation.lock("landscape"); } catch (e) {}
+      const f = v.querySelector("iframe");
+      if (f) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+    });
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) try { screen.orientation.unlock(); } catch (e) {} });
+    function cerrar() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); $("#serie-player").hidden = true; $("#sp-video").textContent = ""; document.body.style.overflow = ""; pintar(); }
     $("#sp-cerrar").addEventListener("click", cerrar);
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#serie-player").hidden) cerrar(); });
     function tarjeta(c, esShow) {
