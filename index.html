@@ -147,7 +147,15 @@ button{font:inherit;color:inherit}
 .sp-info p{margin:0;font-size:14.5px;line-height:1.5;opacity:.92}
 .sp-botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .sp-botones .btn:not(.sec){background:var(--amarillo);color:#17171c;border:0}
-.sp-copiado{color:#ffc93c !important;margin:6px 0 0}
+.sp-copiado{color:#ffc93c !important;margin:8px 0 0}
+.sp-compartir{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.sp-compartir>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,242,255,.7);margin-bottom:8px}
+.sp-redes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.sp-red{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:14px;border:0;font:700 13px/1.15 Montserrat,sans-serif;color:#fff;text-decoration:none;cursor:pointer;text-align:center}
+.sp-ic{display:flex;gap:6px}.sp-ic svg{width:24px;height:24px;display:block}
+.sp-estado{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af);}
+.sp-wa{background:#1fa855}
+.sp-fb{background:#1877f2}
 .sp-botones .btn.sec{background:#fff;color:#17171c;text-decoration:none}
 
 /* Modo cine: la sección entera oscura, portada de borde a borde, capítulos en lista */
@@ -985,8 +993,16 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       <div class="sp-video" id="sp-video"></div>
       <div class="sp-info">
         <small id="sp-num"></small><h3 id="sp-tit"></h3><p id="sp-sin"></p>
-        <div class="sp-botones"><a class="btn sec" id="sp-yt" target="_blank" rel="noopener" data-ev="serie: abrió en YouTube">▶ Ver en YouTube o en la tele</a><button type="button" class="btn sec" id="sp-compartir" data-ev="serie: compartió un video">↗ Compartir</button><button type="button" class="btn" id="sp-sig" hidden>Siguiente capítulo ›</button></div>
-        <p class="nota sp-copiado" id="sp-copiado" hidden>Enlace copiado. Pegalo donde quieras.</p>
+        <div class="sp-botones"><a class="btn sec" id="sp-yt" target="_blank" rel="noopener" data-ev="serie: abrió en YouTube">▶ Ver en YouTube o en la tele</a><button type="button" class="btn" id="sp-sig" hidden>Siguiente capítulo ›</button></div>
+        <div class="sp-compartir">
+          <b>Compartilo</b>
+          <div class="sp-redes">
+            <button type="button" class="sp-red sp-estado" id="sp-estado" data-ev="serie: compartió en estado/historia"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></span>Estado o historia</button>
+            <a class="sp-red sp-wa" id="sp-wa" target="_blank" rel="noopener" data-ev="serie: compartió por WhatsApp"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>WhatsApp</a>
+            <a class="sp-red sp-fb" id="sp-fb" target="_blank" rel="noopener" data-ev="serie: compartió en Facebook"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></span>Facebook</a>
+          </div>
+          <p class="nota sp-copiado" id="sp-copiado" hidden></p>
+        </div>
       </div>
     </div>
   </div>
@@ -3359,18 +3375,72 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       $("#sp-sin").textContent = esShow === "extra" ? (c.sin || "") : esShow ? "La función entera, sin cortes." : c.sin;
       $("#sp-yt").href = "https://www.youtube.com/watch?v=" + c.yt;
       $("#sp-copiado").hidden = true;
-      $("#sp-compartir").onclick = async () => {
-        const nombre = esShow === "extra" ? c.t : esShow ? "Show completo en " + c.t : (c.n < 0 ? "Tráiler" : "Capítulo " + c.n + ": " + c.t);
-        const texto = "Jaha México · " + nombre + "\n▶ https://youtu.be/" + c.yt + "\n\nToda la serie de la gira de Acuarela Mimbi: https://gusriosromero.github.io/gira-mexico/#serie";
-        try { if (navigator.share) { await navigator.share({ text: texto }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-        try { await navigator.clipboard.writeText(texto); $("#sp-copiado").hidden = false; } catch (e) {}
-      };
+      const ytUrl = "https://youtu.be/" + c.yt, appUrl = "https://gusriosromero.github.io/gira-mexico/#serie";
+      const nombre = esShow === "extra" ? c.t : esShow ? "Show completo en " + c.t : (c.n < 0 ? "Tráiler" : "Capítulo " + c.n + ": " + c.t);
+      const texto = "Jaha México · " + nombre + "\n▶ " + ytUrl + "\n\nToda la serie de la gira de Acuarela Mimbi: " + appUrl;
+      $("#sp-wa").href = "https://wa.me/?text=" + encodeURIComponent(texto);
+      $("#sp-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(ytUrl);
+      $("#sp-estado").onclick = () => compartirEstado(c, esShow, nombre, texto, ytUrl);
       const sig = !esShow && caps().find(x => x.n > c.n);
       $("#sp-sig").hidden = !sig;
       $("#sp-sig").onclick = () => sig && abrir(sig);
       p.hidden = false; document.body.style.overflow = "hidden";
       if (!esShow) { vistos[c.n] = 1; escribir("serie-vistos", vistos); }
       enviar({ path: "evento", title: "serie › abrió " + (esShow === "extra" ? "extra " + c.t : esShow ? "show " + c.t : numTxt(c)), event: true });
+    }
+    // Imagen vertical para estado de WhatsApp / historia de Instagram (1080x1920)
+    const cargarImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+    async function imagenEstado(c, esShow) {
+      try { await Promise.all(["120px Anton", "80px 'Great Vibes'", "700 40px Montserrat", "500 40px Montserrat"].map(f => document.fonts.load(f))); } catch (e) {}
+      const W = 1080, H = 1920, cv = el("canvas", { width: W, height: H }), g = cv.getContext("2d");
+      g.fillStyle = "#14122a"; g.fillRect(0, 0, W, H);
+      const foto = await cargarImg(c.img ? c.img + "?v=5" : (c.yt ? "https://i.ytimg.com/vi/" + c.yt + "/hqdefault.jpg" : ""));
+      const logo = await cargarImg("icons/gira-logo-2.png");
+      g.textAlign = "center";
+      // Marca arriba
+      g.fillStyle = "#ffc93c"; g.font = "150px Anton, Impact, sans-serif"; g.fillText("JAHA MÉXICO", W / 2, 300);
+      g.fillStyle = "#fff"; g.font = "86px 'Great Vibes', cursive"; g.fillText("con Acuarela Mimbi", W / 2, 410);
+      // Foto con bordes redondeados (si la miniatura no se pudo usar, va un recuadro con el logo)
+      const fx = 60, fy = 500, fw = 960, fh = 600;
+      g.save(); g.beginPath(); g.roundRect(fx, fy, fw, fh, 40); g.clip();
+      if (foto) {
+        const r = Math.max(fw / foto.width, fh / foto.height), w = foto.width * r, h = foto.height * r;
+        try { g.drawImage(foto, fx + (fw - w) / 2, fy + (fh - h) / 2, w, h); g.getImageData(0, 0, 1, 1); } catch (e) { g.fillStyle = "#24213f"; g.fillRect(fx, fy, fw, fh); }
+      } else { g.fillStyle = "#24213f"; g.fillRect(fx, fy, fw, fh); if (logo) g.drawImage(logo, W / 2 - 200, fy + fh / 2 - 200, 400, 400); }
+      g.restore();
+      // Botón de play sobre la foto
+      g.fillStyle = "rgba(20,18,42,.55)"; g.beginPath(); g.arc(W / 2, fy + fh / 2, 90, 0, 7); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.moveTo(W / 2 - 30, fy + fh / 2 - 48); g.lineTo(W / 2 + 52, fy + fh / 2); g.lineTo(W / 2 - 30, fy + fh / 2 + 48); g.fill();
+      // Qué es y título
+      const kicker = esShow === "extra" ? "EXTRA" : esShow ? "SHOW COMPLETO" : (c.n < 0 ? "TRÁILER" : "CAPÍTULO " + c.n);
+      g.fillStyle = "#ffc93c"; g.font = "700 50px Montserrat, sans-serif"; g.fillText(kicker.split("").join(String.fromCharCode(8202)), W / 2, 1220);
+      const titulo = (esShow && esShow !== "extra" ? c.t + " · " + c.fecha : (c.n < 0 ? "Se viene la serie" : c.t)).toUpperCase();
+      g.fillStyle = "#fff"; let tam = 130; g.font = tam + "px Anton, Impact, sans-serif";
+      const palabras = titulo.split(" "), lineas = []; let ln = "";
+      palabras.forEach(w => { const t = ln ? ln + " " + w : w; if (g.measureText(t).width > 940 && ln) { lineas.push(ln); ln = w; } else ln = t; });
+      lineas.push(ln);
+      lineas.slice(0, 2).forEach((t, i) => g.fillText(t, W / 2, 1360 + i * 140));
+      // Cómo verlo
+      const by = 1600;
+      g.fillStyle = "#fff"; g.beginPath(); g.roundRect(150, by, 780, 120, 60); g.fill();
+      g.fillStyle = "#14122a"; g.font = "700 50px Montserrat, sans-serif"; g.fillText("▶  Miralo en YouTube", W / 2, by + 78);
+      g.fillStyle = "rgba(244,242,255,.85)"; g.font = "500 40px Montserrat, sans-serif"; g.fillText("Buscá «Jaha México» · Gira México 2026", W / 2, 1810);
+      return new Promise(res => cv.toBlob(res, "image/jpeg", 0.9));
+    }
+    async function compartirEstado(c, esShow, nombre, texto, ytUrl) {
+      const aviso = $("#sp-copiado");
+      try { await navigator.clipboard.writeText(ytUrl); } catch (e) {}
+      const b = await imagenEstado(c, esShow);
+      const arch = b && new File([b], "jaha-mexico.jpg", { type: "image/jpeg" });
+      if (arch && navigator.canShare && navigator.canShare({ files: [arch] })) {
+        aviso.textContent = "Elegí WhatsApp › Mi estado o Instagram › Tu historia. En Instagram agregá el sticker «Enlace»: el enlace ya está copiado, solo pegalo.";
+        aviso.hidden = false;
+        try { await navigator.share({ files: [arch], text: texto }); } catch (e) {}
+        return;
+      }
+      if (b) { const a = el("a", { href: URL.createObjectURL(b), download: "jaha-mexico.jpg" }); document.body.append(a); a.click(); a.remove(); }
+      aviso.textContent = "Se bajó la imagen y el enlace quedó copiado. Subí la imagen a tu estado o historia y pegá el enlace.";
+      aviso.hidden = false;
     }
     function cerrar() { $("#serie-player").hidden = true; $("#sp-video").textContent = ""; document.body.style.overflow = ""; pintar(); }
     $("#sp-cerrar").addEventListener("click", cerrar);
