@@ -3339,7 +3339,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     caps: [
       { n: -1, t: "Jaha México", sin: "Se viene JAHA MÉXICO, la serie de la gira de Acuarela Mimbi por Nayarit. Los shows completos y lo mejor de cada viaje.", dura: "1 min", yt: "437DfKAguCk", estreno: "", img: "serie/trailer.jpg", vertical: true },
       { n: 0, t: "La presentación de la gira", sin: "Quiénes somos y qué fuimos a hacer a México: la presentación de la gira.", dura: "2 min", yt: "bCprMziCYQg", estreno: "", img: "serie/cap0.jpg" },
-      { n: 1, t: "Rumbo a México", sin: "Todo viaje empieza mucho antes de subir al avión. Los últimos ensayos en Villa Elisa, la serenata a San Roque, el ensayo abierto con las familias y la misa de despedida, hasta el gran viaje: Asunción, Panamá, Guadalajara y Puerto Vallarta.", dura: "21 min", yt: "moRdZJS6WeU", estreno: "2026-12-23T20:00", img: "serie/cap1.jpg" },
+      { n: 1, t: "Rumbo a México", sin: "Todo viaje empieza mucho antes de subir al avión. Los últimos ensayos en Villa Elisa, la serenata a San Roque, el ensayo abierto con las familias y la misa de despedida, hasta el gran viaje: Asunción, Panamá, Guadalajara y Puerto Vallarta.", dura: "21 min", yt: "moRdZJS6WeU", estreno: "", img: "serie/cap1.jpg" },
       { n: 2, t: "Ruiz", sin: "Nuestro primer show en México.", dura: "35 min", yt: "", estreno: "", img: "serie/cap2.jpg" },
       { n: 3, t: "Carleño", sin: "", dura: "", yt: "", estreno: "", img: "" },
       { n: 4, t: "Aután", sin: "", dura: "", yt: "", estreno: "", img: "" },
@@ -3352,7 +3352,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     // Extras: la fila aparece recién cuando está estrenado el capítulo "despues"; cada extra, cuando tiene yt
     extras: [
       { t: "Ensayo abierto completo", fecha: "Anfiteatro de Villa Elisa", dura: "25 min", yt: "rTL__Ysk8wE", estreno: "", img: "serie/extra-ensayo.jpg", despues: 0 },
-      { t: "Saludo de las familias", fecha: "Antes del viaje", dura: "", yt: "sCiEOrGpENc", estreno: "", img: "serie/extra-saludo.jpg", despues: 1 },
+      { t: "Saludo de las familias", fecha: "Antes del viaje", dura: "", yt: "sCiEOrGpENc", estreno: "2026-12-23T20:00", img: "serie/extra-saludo.jpg", despues: 1 },
     ],
     shows: [
       { t: "Ruiz", fecha: "4 de diciembre", dura: "", yt: "", estreno: "", img: "serie/cap2.jpg" },
@@ -3363,8 +3363,9 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     const hoyIso = () => new Date().toLocaleString("sv-SE", { timeZone: "America/Asuncion" }).slice(0, 16).replace(" ", "T");
     const listo = x => !!x.yt && (!x.estreno || hoyIso() >= x.estreno);
     // Si la app está abierta a la hora del estreno, se desbloquea sola (revisa cada 30 s)
-    let cuantosListos = SERIE.caps.filter(listo).length;
-    setInterval(() => { const k = SERIE.caps.filter(listo).length; if (k !== cuantosListos) { cuantosListos = k; if ($("#serie-player").hidden) pintar(); } }, 30000);
+    const contarListos = () => SERIE.caps.filter(listo).length + SERIE.extras.filter(x => !x.estreno || hoyIso() >= x.estreno).length;
+    let cuantosListos = contarListos();
+    setInterval(() => { const k = contarListos(); if (k !== cuantosListos) { cuantosListos = k; if ($("#serie-player").hidden) pintar(); } }, 30000);
     // estreno puede ser "AAAA-MM-DD" o "AAAA-MM-DDTHH:MM" (hora de Paraguay)
     const fechaTxt = f => f ? new Date(f.slice(0, 10) + "T12:00:00").toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }) + (f.length > 10 ? " a las " + f.slice(11, 16) : "") : "";
     let vistos = leer("serie-vistos", {});
@@ -3510,7 +3511,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       $("#serie-shows").replaceChildren(...SERIE.shows.map(c => tarjeta(c, true)));
       const capListo = n => SERIE.caps.some(c => c.n === n && listo(c));
       // Los extras se ven siempre; quedan con candado hasta que se estrene su capítulo
-      const ex = SERIE.extras.map(x => ({ ...x, img: x.img || (x.yt ? "https://i.ytimg.com/vi/" + x.yt + "/hqdefault.jpg" : ""), yt: capListo(x.despues) ? x.yt : "" }));
+      const ex = SERIE.extras.map(x => ({ ...x, img: x.img || (x.yt ? "https://i.ytimg.com/vi/" + x.yt + "/hqdefault.jpg" : ""), yt: capListo(x.despues) && (!x.estreno || hoyIso() >= x.estreno) ? x.yt : "" }));
       $("#serie-extras-fila").hidden = !ex.length;
       $("#serie-extras").replaceChildren(...ex.map(c => tarjeta(c, "extra")));
     }
