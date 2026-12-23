@@ -93,6 +93,9 @@ button{font:inherit;color:inherit}
 /* La serie (tipo Netflix, videos en YouTube) */
 .mosaico.c-amarillo{--c:#ffe08a}
 .serie-banner{position:relative;display:block;border-radius:var(--radio);overflow:hidden;margin-bottom:14px;box-shadow:0 10px 28px rgba(20,18,42,.35),0 0 0 3px #ffc93c;color:#fff;text-decoration:none;background:#14122a}
+.serie-banner.con-cap .sb-nuevo{display:none}
+.sb-pill{display:block;width:max-content;justify-self:start;font-style:normal;background:#ffc93c;color:#14122a;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px;margin-bottom:8px;animation:sb-late 2.4s ease-in-out infinite}
+.serie-banner.con-cap img{aspect-ratio:16/9;-webkit-mask-image:none;mask-image:none}
 .serie-banner img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 .sb-nuevo{position:absolute;z-index:1;top:12px;left:12px;background:#ffc93c;color:#14122a;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px;box-shadow:0 2px 8px rgba(0,0,0,.25);animation:sb-late 2.4s ease-in-out infinite}
 @keyframes sb-late{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -3368,14 +3371,24 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     // Estreno de YouTube por venir (el video ya se abre y muestra la cuenta regresiva)
     const premTxt = c => c && c.premiere && hoyIso() < c.premiere ? (c.premiere.slice(0, 10) === hoyIso().slice(0, 10) ? "Estreno hoy a las " + c.premiere.slice(11, 16) : "Estreno el " + fechaTxt(c.premiere)) : "";
     const contarListos = () => SERIE.caps.filter(c => premTxt(c)).length * 100 + SERIE.caps.filter(listo).length + SERIE.extras.filter(x => !x.estreno || hoyIso() >= x.estreno).length;
+    // Banner del inicio: muestra el último capítulo estrenado (o por estrenarse hoy)
+    function pintarBanner() {
+      const b = $("#serie-banner"); if (!b) return;
+      const c = SERIE.caps.filter(x => x.n >= 1 && listo(x)).pop();
+      b.classList.toggle("con-cap", !!c);
+      if (!c) return;
+      b.querySelector("img").src = c.img ? c.img + "?v=6" : "serie/hero.jpg?v=6";
+      b.querySelector(".sb-txt").replaceChildren(el("em", { class: "sb-pill", text: premTxt(c) ? "🔴 " + premTxt(c) : "Nuevo capítulo" }), el("small", { text: "La serie de la gira" }), el("b", { text: "Jaha México" }), el("span", { text: numTxt(c) + ": " + c.t }), el("i", { class: "sb-btn", text: "▶ Ver el capítulo" }));
+    }
     let cuantosListos = contarListos();
-    setInterval(() => { const k = contarListos(); if (k !== cuantosListos) { cuantosListos = k; if ($("#serie-player").hidden) pintar(); } }, 30000);
+    setInterval(() => { const k = contarListos(); if (k !== cuantosListos) { cuantosListos = k; pintarBanner(); if ($("#serie-player").hidden) pintar(); } }, 30000);
     // estreno puede ser "AAAA-MM-DD" o "AAAA-MM-DDTHH:MM" (hora de Paraguay)
     const fechaTxt = f => f ? new Date(f.slice(0, 10) + "T12:00:00").toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }) + (f.length > 10 ? " a las " + f.slice(11, 16) : "") : "";
     let vistos = leer("serie-vistos", {});
     const caps = () => SERIE.caps.filter(listo);
     const proximo = () => SERIE.caps.find(c => !listo(c));
     const numTxt = c => c.n < 0 ? "Tráiler" : "Capítulo " + c.n;
+    try { pintarBanner(); } catch (e) {}
     // Qué conviene ver ahora: el primero sin ver; si vio todos, el último estrenado.
     const sugerido = () => { const l = caps(); return l.find(c => premTxt(c)) || l.find(c => !vistos[c.n]) || l[l.length - 1]; };
     function abrir(c, esShow) {
