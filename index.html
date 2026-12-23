@@ -3377,7 +3377,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     const proximo = () => SERIE.caps.find(c => !listo(c));
     const numTxt = c => c.n < 0 ? "Tráiler" : "Capítulo " + c.n;
     // Qué conviene ver ahora: el primero sin ver; si vio todos, el último estrenado.
-    const sugerido = () => { const l = caps(); return l.find(c => !vistos[c.n]) || l[l.length - 1]; };
+    const sugerido = () => { const l = caps(); return l.find(c => premTxt(c)) || l.find(c => !vistos[c.n]) || l[l.length - 1]; };
     function abrir(c, esShow) {
       const p = $("#serie-player");
       $("#sp-video").classList.toggle("vertical", !!c.vertical);
