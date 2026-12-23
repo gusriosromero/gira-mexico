@@ -181,6 +181,7 @@ button{font:inherit;color:inherit}
 #vista-serie .serie-hero.es-miniatura .sh-txt h2,#vista-serie .serie-hero.es-miniatura .sh-txt .acento-txt{display:none}
 #vista-serie .sh-txt{position:relative;left:auto;right:auto;bottom:auto;margin-top:-34px;padding:0 20px 8px}
 #vista-serie .sh-txt p{max-width:480px}
+.sh-estreno{display:inline-block;background:#ffc93c;color:#14122a;font-weight:800;font-size:15px;padding:6px 14px;border-radius:99px}
 #vista-serie .sh-botones{justify-content:center;width:100%}
 #vista-serie .sh-botones button{flex:1 1 0;max-width:220px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .serie-fila h3{color:#fff;font-size:20px;letter-spacing:.02em}
@@ -3342,7 +3343,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     caps: [
       { n: -1, t: "Jaha México", sin: "Se viene JAHA MÉXICO, la serie de la gira de Acuarela Mimbi por Nayarit. Los shows completos y lo mejor de cada viaje.", dura: "1 min", yt: "437DfKAguCk", estreno: "", img: "serie/trailer.jpg", vertical: true },
       { n: 0, t: "La presentación de la gira", sin: "Quiénes somos y qué fuimos a hacer a México: la presentación de la gira.", dura: "2 min", yt: "bCprMziCYQg", estreno: "", img: "serie/cap0.jpg" },
-      { n: 1, t: "Rumbo a México", sin: "Todo viaje empieza mucho antes de subir al avión. Los últimos ensayos en Villa Elisa, la serenata a San Roque, el ensayo abierto con las familias y la misa de despedida, hasta el gran viaje: Asunción, Panamá, Guadalajara y Puerto Vallarta.", dura: "21 min", yt: "moRdZJS6WeU", estreno: "", img: "serie/cap1.jpg" },
+      { n: 1, t: "Rumbo a México", sin: "Todo viaje empieza mucho antes de subir al avión. Los últimos ensayos en Villa Elisa, la serenata a San Roque, el ensayo abierto con las familias y la misa de despedida, hasta el gran viaje: Asunción, Panamá, Guadalajara y Puerto Vallarta.", dura: "21 min", yt: "moRdZJS6WeU", estreno: "", premiere: "2026-12-23T20:00", img: "serie/cap1.jpg" },
       { n: 2, t: "Ruiz", sin: "Nuestro primer show en México.", dura: "35 min", yt: "", estreno: "", img: "serie/cap2.jpg" },
       { n: 3, t: "Carleño", sin: "", dura: "", yt: "", estreno: "", img: "" },
       { n: 4, t: "Aután", sin: "", dura: "", yt: "", estreno: "", img: "" },
@@ -3366,7 +3367,9 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     const hoyIso = () => new Date().toLocaleString("sv-SE", { timeZone: "America/Asuncion" }).slice(0, 16).replace(" ", "T");
     const listo = x => !!x.yt && (!x.estreno || hoyIso() >= x.estreno);
     // Si la app está abierta a la hora del estreno, se desbloquea sola (revisa cada 30 s)
-    const contarListos = () => SERIE.caps.filter(listo).length + SERIE.extras.filter(x => !x.estreno || hoyIso() >= x.estreno).length;
+    // Estreno de YouTube por venir (el video ya se abre y muestra la cuenta regresiva)
+    const premTxt = c => c && c.premiere && hoyIso() < c.premiere ? (c.premiere.slice(0, 10) === hoyIso().slice(0, 10) ? "Estreno hoy a las " + c.premiere.slice(11, 16) : "Estreno el " + fechaTxt(c.premiere)) : "";
+    const contarListos = () => SERIE.caps.filter(c => premTxt(c)).length * 100 + SERIE.caps.filter(listo).length + SERIE.extras.filter(x => !x.estreno || hoyIso() >= x.estreno).length;
     let cuantosListos = contarListos();
     setInterval(() => { const k = contarListos(); if (k !== cuantosListos) { cuantosListos = k; if ($("#serie-player").hidden) pintar(); } }, 30000);
     // estreno puede ser "AAAA-MM-DD" o "AAAA-MM-DDTHH:MM" (hora de Paraguay)
@@ -3383,7 +3386,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       // Pantalla completa + horizontal de un toque: solo donde el teléfono lo permite (Android). En iPhone no aparece.
       $("#sp-girar").hidden = !(PUEDE_GIRAR && !c.vertical);
       $("#sp-video").replaceChildren(el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1", title: c.t, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "" }));
-      $("#sp-num").textContent = esShow === "extra" ? "Extra · " + c.fecha : esShow ? "Show completo · " + c.fecha : numTxt(c);
+      $("#sp-num").textContent = esShow === "extra" ? "Extra · " + c.fecha : esShow ? "Show completo · " + c.fecha : numTxt(c) + (premTxt(c) ? " · " + premTxt(c) : "");
       $("#sp-tit").textContent = c.t;
       $("#sp-sin").textContent = esShow === "extra" ? (c.sin || "") : esShow ? "La función entera, sin cortes." : c.sin;
       $("#sp-yt").href = "https://www.youtube.com/watch?v=" + c.yt;
@@ -3436,7 +3439,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       // Cómo verlo
       // Espacio libre para el sticker de enlace de Instagram (o el texto del estado)
       const by = 1590, bh = 170;
-      g.fillStyle = "#ffc93c"; g.font = "700 46px Montserrat, sans-serif"; g.fillText("▶  Tocá el enlace y miralo", W / 2, by - 40);
+      g.fillStyle = "#ffc93c"; g.font = "700 46px Montserrat, sans-serif"; g.fillText(premTxt(c) ? "🔴 " + premTxt(c) : "▶  Tocá el enlace y miralo", W / 2, by - 40);
       g.fillStyle = "rgba(244,242,255,.85)"; g.font = "500 38px Montserrat, sans-serif"; g.fillText("Buscá «Jaha México» en YouTube", W / 2, 1840);
       return new Promise(res => cv.toBlob(res, "image/jpeg", 0.9));
     }
@@ -3488,7 +3491,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       if (ok) { img.append(el("span", { class: "sc-play", "aria-hidden": "true", text: "▶" })); if (vistos[c.n]) img.append(el("i", { class: "sc-barra" })); }
       else img.append(el("span", { class: "sc-cand", text: "🔒" }));
       const num = ok || !c.final ? numTxt(c) : "Próximo capítulo";
-      const meta = ok ? [c.dura, vistos[c.n] ? "✓ Visto" : ""].filter(Boolean).join(" · ") : "Próximamente" + (c.estreno ? " · " + fechaTxt(c.estreno) : "");
+      const meta = ok ? [premTxt(c), c.dura, vistos[c.n] ? "✓ Visto" : ""].filter(Boolean).join(" · ") : "Próximamente" + (c.estreno ? " · " + fechaTxt(c.estreno) : "");
       return el("button", { type: "button", class: "serie-ep" + (ok ? "" : " prox"), disabled: ok ? null : "", "data-sin-ev": "", onclick: ok ? () => abrir(c) : null },
         img, el("span", { class: "ep-txt" }, el("span", { class: "ep-num", text: num }), el("b", { text: c.final && !ok ? "Se viene…" : c.t }), el("span", { class: "ep-meta", text: meta })),
         ok && c.sin ? el("p", { class: "ep-sin", text: c.sin }) : null);
@@ -3507,6 +3510,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
           el("h2", { text: "Jaha México" }),
           el("span", { class: "acento-txt", text: "con Acuarela Mimbi" }),
           el("span", { class: "sh-meta", text: "Gira México 2026" + (l.length ? " · " + (sg.n < 0 ? "Tráiler" : numTxt(sg) + ": " + sg.t) : "") }),
+          premTxt(sg) ? el("span", { class: "sh-estreno", text: "🔴 " + premTxt(sg) }) : null,
           el("p", { text: l.length ? (sg.sin || "") : "Muy pronto, acá vas a poder ver la gira capítulo a capítulo." + (px && px.estreno ? " Primer estreno: " + fechaTxt(px.estreno) + "." : "") }),
           el("div", { class: "sh-botones" },
             play ? el("button", { type: "button", class: "sh-play", onclick: () => abrir(sg) }, play) : null,
