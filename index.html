@@ -3418,18 +3418,20 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       g.fillStyle = "#fff"; g.beginPath(); g.moveTo(W / 2 - 30, fy + fh / 2 - 48); g.lineTo(W / 2 + 52, fy + fh / 2); g.lineTo(W / 2 - 30, fy + fh / 2 + 48); g.fill();
       // Qué es y título
       const kicker = esShow === "extra" ? "EXTRA" : esShow ? "SHOW COMPLETO" : (c.n < 0 ? "TRÁILER" : "CAPÍTULO " + c.n);
-      g.fillStyle = "#ffc93c"; g.font = "700 50px Montserrat, sans-serif"; g.fillText(kicker.split("").join(String.fromCharCode(8202)), W / 2, 1220);
+      g.fillStyle = "#ffc93c"; g.font = "700 50px Montserrat, sans-serif"; g.fillText(kicker.split("").join(String.fromCharCode(8202)), W / 2, 1205);
       const titulo = (esShow && esShow !== "extra" ? c.t + " · " + c.fecha : (c.n < 0 ? "Se viene la serie" : c.t)).toUpperCase();
       g.fillStyle = "#fff"; let tam = 130; g.font = tam + "px Anton, Impact, sans-serif";
       const palabras = titulo.split(" "), lineas = []; let ln = "";
       palabras.forEach(w => { const t = ln ? ln + " " + w : w; if (g.measureText(t).width > 940 && ln) { lineas.push(ln); ln = w; } else ln = t; });
       lineas.push(ln);
-      lineas.slice(0, 2).forEach((t, i) => g.fillText(t, W / 2, 1360 + i * 140));
+      lineas.slice(0, 2).forEach((t, i) => g.fillText(t, W / 2, 1340 + i * 135));
       // Cómo verlo
-      const by = 1600;
-      g.fillStyle = "#fff"; g.beginPath(); g.roundRect(150, by, 780, 120, 60); g.fill();
-      g.fillStyle = "#14122a"; g.font = "700 50px Montserrat, sans-serif"; g.fillText("▶  Miralo en YouTube", W / 2, by + 78);
-      g.fillStyle = "rgba(244,242,255,.85)"; g.font = "500 40px Montserrat, sans-serif"; g.fillText("Buscá «Jaha México» · Gira México 2026", W / 2, 1810);
+      // Espacio libre para el sticker de enlace de Instagram (o el texto del estado)
+      const by = 1590, bh = 170;
+      g.strokeStyle = "rgba(255,201,60,.55)"; g.lineWidth = 5; g.setLineDash([22, 16]);
+      g.beginPath(); g.roundRect(170, by, 740, bh, 40); g.stroke(); g.setLineDash([]);
+      g.fillStyle = "#ffc93c"; g.font = "700 46px Montserrat, sans-serif"; g.fillText("▶  Tocá el enlace y miralo", W / 2, by - 40);
+      g.fillStyle = "rgba(244,242,255,.85)"; g.font = "500 38px Montserrat, sans-serif"; g.fillText("Buscá «Jaha México» en YouTube", W / 2, 1840);
       return new Promise(res => cv.toBlob(res, "image/jpeg", 0.9));
     }
     async function compartirEstado(c, esShow, nombre, texto, ytUrl) {
