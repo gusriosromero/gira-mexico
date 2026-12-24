@@ -3402,7 +3402,8 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       $("#sp-copiado").hidden = true;
       const ytUrl = "https://youtu.be/" + c.yt, appUrl = "https://gusriosromero.github.io/gira-mexico/#serie";
       const nombre = esShow === "extra" ? c.t : esShow ? "Show completo en " + c.t : (c.n < 0 ? "Tráiler" : "Capítulo " + c.n + ": " + c.t);
-      const texto = "Jaha México · " + nombre + "\n▶ " + ytUrl + "\n\nToda la serie de la gira de Acuarela Mimbi: " + appUrl;
+      const recien = !esShow && c.n >= 1 && !premTxt(c) && c === SERIE.caps.filter(x => x.n >= 1 && listo(x)).pop();
+      const texto = (recien ? "🎬 ¡Ya salió! " : "") + "Jaha México · " + nombre + "\n▶ " + ytUrl + "\n\nToda la serie de la gira de Acuarela Mimbi: " + appUrl;
       $("#sp-wa").href = "https://wa.me/?text=" + encodeURIComponent(texto);
       $("#sp-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(ytUrl);
       $("#sp-estado").onclick = () => compartirEstado(c, esShow, nombre, texto, ytUrl);
@@ -3415,7 +3416,7 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     }
     // Imagen vertical para estado de WhatsApp / historia de Instagram (1080x1920)
     const cargarImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
-    async function imagenEstado(c, esShow) {
+    async function imagenEstado(c, esShow, texto = "") {
       try { await Promise.all(["120px Anton", "80px 'Great Vibes'", "700 40px Montserrat", "500 40px Montserrat"].map(f => document.fonts.load(f))); } catch (e) {}
       const W = 1080, H = 1920, cv = el("canvas", { width: W, height: H }), g = cv.getContext("2d");
       g.fillStyle = "#14122a"; g.fillRect(0, 0, W, H);
@@ -3448,14 +3449,14 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
       // Cómo verlo
       // Espacio libre para el sticker de enlace de Instagram (o el texto del estado)
       const by = 1590, bh = 170;
-      g.fillStyle = "#ffc93c"; g.font = "700 46px Montserrat, sans-serif"; g.fillText(premTxt(c) ? "🔴 " + premTxt(c) : "▶  Tocá el enlace y miralo", W / 2, by - 40);
+      g.fillStyle = "#ffc93c"; g.font = "700 46px Montserrat, sans-serif"; g.fillText(premTxt(c) ? "🔴 " + premTxt(c) : texto.startsWith("🎬") ? "¡Ya salió! Tocá el enlace y miralo" : "▶  Tocá el enlace y miralo", W / 2, by - 40);
       g.fillStyle = "rgba(244,242,255,.85)"; g.font = "500 38px Montserrat, sans-serif"; g.fillText("Buscá «Jaha México» en YouTube", W / 2, 1840);
       return new Promise(res => cv.toBlob(res, "image/jpeg", 0.9));
     }
     async function compartirEstado(c, esShow, nombre, texto, ytUrl) {
       const aviso = $("#sp-copiado");
       try { await navigator.clipboard.writeText(ytUrl); } catch (e) {}
-      const b = await imagenEstado(c, esShow);
+      const b = await imagenEstado(c, esShow, texto);
       const arch = b && new File([b], "jaha-mexico.jpg", { type: "image/jpeg" });
       if (arch && navigator.canShare && navigator.canShare({ files: [arch] })) {
         aviso.textContent = "Elegí WhatsApp › Mi estado o Instagram › Tu historia (también podés mandarla a un chat). En Instagram agregá el sticker «Enlace»: el enlace ya está copiado.";
