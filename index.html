@@ -103,6 +103,14 @@ button{font:inherit;color:inherit}
 .sb-txt small{font-family:var(--acento);font-size:22px;color:#ffc93c;line-height:1}
 .sb-txt b{font-family:var(--titulo);font-weight:400;font-size:38px;line-height:1;text-transform:uppercase}
 .sb-txt span{font-size:13px;opacity:.9}
+.sb-txt .sb-caps{display:flex;gap:8px;margin:10px 0 4px;overflow-x:auto;opacity:1;font-size:inherit}
+.sb-txt .sb-cap{position:relative;flex:0 0 auto;width:84px;display:grid;gap:3px;opacity:1;font-size:inherit}
+.sb-cap img{width:84px;height:47px;object-fit:cover;border-radius:6px;border:2px solid transparent;display:block}
+.sb-cap.ahora img{border-color:#ffc93c}
+.sb-cap.bloq img{filter:blur(2px) brightness(.55)}
+.sb-cap i{position:absolute;left:0;right:0;top:12px;text-align:center;font-style:normal;font-size:16px}
+.sb-txt .sb-cap small{font-family:var(--cuerpo,Montserrat),sans-serif;font-size:11.5px;font-weight:700;color:#fff;opacity:.85;line-height:1.1}
+.sb-cap.ahora small{color:#ffc93c;opacity:1}
 .mosaico{position:relative}
 .mosaico-nuevo{position:absolute;top:8px;right:8px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#e0245e;color:#fff;border-radius:999px;padding:3px 8px}
 .sb-btn{justify-self:start;margin-top:8px;font-style:normal;font-weight:700;font-size:14px;background:#fff;color:#17171c;border-radius:999px;padding:7px 14px}
@@ -3373,10 +3381,18 @@ p.aviso{display:block;padding:12px 14px;font-size:14px}
     // Banner del inicio: muestra el último capítulo estrenado (o por estrenarse hoy)
     function pintarBanner() {
       const b = $("#serie-banner"); if (!b) return;
-      const c = SERIE.caps.filter(x => x.n >= 1 && listo(x)).pop();
+      const hoy = hoyIso(), salidos = SERIE.caps.filter(x => x.n >= 1 && listo(x));
+      // Un estreno de hoy que todavía no se abrió va primero
+      const hoyCap = SERIE.caps.find(x => x.n >= 1 && x.yt && x.estreno && x.estreno.slice(0, 10) === hoy.slice(0, 10) && hoy < x.estreno);
+      const c = hoyCap || salidos[salidos.length - 1];
       b.classList.toggle("con-cap", !!c);
       if (!c) return;
-      b.querySelector(".sb-txt").replaceChildren(el("em", { class: "sb-pill", text: premTxt(c) ? "🔴 " + premTxt(c) : "Nuevo capítulo" }), el("small", { text: "La serie de la gira" }), el("b", { text: "Jaha México" }), el("span", { text: numTxt(c) + ": " + c.t }), el("i", { class: "sb-btn", text: "▶ Ver el capítulo" }));
+      const pill = hoyCap ? "🔴 Estreno hoy a las " + hoyCap.estreno.slice(11, 16) : premTxt(c) ? "🔴 " + premTxt(c) : "Nuevo capítulo";
+      // Avance: los capítulos que ya salieron + el que sigue con candado (nunca el total)
+      const sig = SERIE.caps.find(x => x.n >= 1 && !listo(x));
+      const fila = el("span", { class: "sb-caps" }, ...salidos.map(x => el("span", { class: "sb-cap" + (x === c ? " ahora" : "") }, el("img", { src: (x.img || "serie/hero.jpg") + "?v=8", alt: "" }), el("small", { text: "Cap. " + x.n }))),
+        sig ? el("span", { class: "sb-cap bloq" + (sig === c ? " ahora" : "") }, el("img", { src: (sig.img || "serie/hero.jpg") + "?v=8", alt: "" }), el("i", { text: "🔒" }), el("small", { text: sig === hoyCap ? "Cap. " + sig.n + " · hoy" : "Cap. " + sig.n })) : null);
+      b.querySelector(".sb-txt").replaceChildren(el("em", { class: "sb-pill", text: pill }), el("small", { text: "La serie de la gira" }), el("b", { text: "Jaha México" }), el("span", { text: numTxt(c) + ": " + c.t }), fila, el("i", { class: "sb-btn", text: hoyCap ? "▶ Ver los capítulos" : "▶ Ver el capítulo" }));
     }
     let cuantosListos = contarListos();
     setInterval(() => { const k = contarListos(); if (k !== cuantosListos) { cuantosListos = k; pintarBanner(); if ($("#serie-player").hidden) pintar(); } }, 30000);
